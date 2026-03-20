@@ -21,7 +21,14 @@
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
-  const COLORS = [
+  const isCorp = document.documentElement.getAttribute('data-theme') === 'corp';
+  const COLORS = isCorp ? [
+    'rgba(28, 225, 106,',  // verde neón
+    'rgba(34, 255, 122,',  // verde ultrabrillante
+    'rgba(240, 255, 245,', // blanco menta
+    'rgba(15, 56, 29,',    // verde bosque
+    'rgba(28, 225, 106,'   // verde neón (repetido)
+  ] : [
     'rgba(200,162,39,',   // dorado
     'rgba(240,192,64,',   // dorado brillante
     'rgba(46,139,87,',    // verde medio
