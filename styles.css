@@ -95,7 +95,8 @@
 
 /* ── ESTILOS DEL HERO CAMPESINOS (VIDEO) ── */
 .hero-campesinos {
-  min-height: 70vh !important; /* Banner gigante pero no de pantalla completa */
+  margin-top: var(--header-h); /* Empieza DESPUÉS del header */
+  min-height: calc(70vh - var(--header-h)) !important; /* Ajuste proporcional */
   background: var(--verde-oscuro) !important;
   position: relative;
   overflow: hidden;
@@ -317,14 +318,16 @@ ul { list-style: none; }
   position: fixed; top: 0; left: 0; width: 100%;
   height: var(--header-h);
   z-index: 1000;
-  background: transparent;
+  background: rgba(10,30,16,1); /* Sólido por defecto como pidió el usuario */
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(200,162,39,0.18);
   transition: background .4s ease, backdrop-filter .4s ease, box-shadow .4s ease;
 }
 .header.scrolled {
-  background: rgba(10,30,16,0.94);
+  background: rgba(8,24,14,0.98); /* Mantiene la solidez verde */
   backdrop-filter: blur(18px);
-  box-shadow: 0 2px 24px rgba(0,0,0,0.3);
-  border-bottom: 1px solid rgba(200,162,39,0.18);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5); /* Sombra más fuerte al bajar */
+  border-bottom: 1px solid rgba(28, 225, 106, 0.25); /* Borde verde neón sutil */
 }
 .header-container {
   display: flex; align-items: center; justify-content: space-between; height: 100%;
@@ -447,11 +450,13 @@ ul { list-style: none; }
   z-index: 3; pointer-events: none;
 }
 
-/* Transición suave hacia la siguiente sección */
+/* Transición MÍNIMA solo en esquinas inferiores para no tapar el video */
 .hero-bottom-fade {
   position: absolute; bottom: 0; left: 0; right: 0;
-  height: 180px;
-  background: linear-gradient(to top, var(--blanco) 0%, transparent 100%);
+  height: 120px;
+  background: 
+    radial-gradient(circle at 0% 100%, rgba(255,255,255,0.35) 0%, transparent 70%),
+    radial-gradient(circle at 100% 100%, rgba(255,255,255,0.35) 0%, transparent 70%);
   z-index: 4; pointer-events: none;
 }
 
