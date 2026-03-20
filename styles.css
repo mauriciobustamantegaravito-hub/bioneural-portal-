@@ -95,22 +95,28 @@
 
 /* ── ESTILOS DEL HERO CAMPESINOS (VIDEO) ── */
 .hero-campesinos {
-  margin-top: var(--header-h); /* Empieza DESPUÉS del header */
-  min-height: calc(70vh - var(--header-h)) !important; /* Ajuste proporcional */
+  margin-top: var(--header-h);
+  min-height: calc(90vh - var(--header-h)) !important; /* Más aire al video */
   background: var(--verde-oscuro) !important;
   position: relative;
   overflow: hidden;
 }
 
-/* Escalado y centrado perfecto para Móvil, Tablet y Desktop */
+@media (max-width: 768px) {
+  .hero-campesinos {
+    min-height: 50vh !important; /* Más bajo en móvil si es necesario */
+  }
+}
+
+/* Escalado y centrado perfecto ocultando la marca de agua inferior */
 .hero-video-bg {
   position: absolute;
-  top: 0;
+  top: -4%; /* DesplaZamiento hacia arriba para ocultar marca de agua */
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 110%; /* Zoom vertical para que al desplazarlo siga cubriendo todo */
   object-fit: cover;
-  z-index: 0; /* Al fondo */
+  z-index: 0;
 }
 
 /* Efecto viñeta cinematográfico para hacerlo ver premium */
