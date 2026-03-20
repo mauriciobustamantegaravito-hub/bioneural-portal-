@@ -55,8 +55,8 @@
     <header class="header" id="header">
         <div class="container header-container">
             <a href="#hero" class="logo" aria-label="BioNeural Plus">
-                <!-- LOGO ORIGINAL APROBADO -->
-                <img src="assets/logo.png" alt="BioNeural Solutions Logo" class="logo-img">
+                <!-- LOGO ORIGINAL APROBADO (Blanco y translúcido de SulphoMax) -->
+                <img src="assets/logo_header.webp" alt="BioNeural Solutions Logo" class="logo-img">
             </a>
 
             <nav class="nav" id="nav" aria-label="Navegación principal">
@@ -88,12 +88,13 @@
     </header>
 
     <main>
-        <!-- HERO DE BIONEURAL PLUS (Consistente con los demás) -->
-        <section class="hero" id="hero">
+        <!-- HERO CAMPESINOS BIONEURAL PLUS (Consistente con los demás) -->
+        <section class="hero hero-campesinos" id="hero">
             <div class="hero-canvas" id="heroCanvasContainer">
-                <!-- Se podría inicializar otra animación JS si es necesario, o solo dejar el global -->
+                <canvas id="heroCanvas" aria-hidden="true"></canvas>
             </div>
-            <div class="hero-vignette"></div>
+            <!-- Vignette y oscurecimiento extra para la foto -->
+            <div class="hero-vignette hero-campesinos-vignette"></div>
             <div class="hero-bottom-fade"></div>
 
             <div class="container relative z-10">
@@ -104,20 +105,19 @@
                     </div>
 
                     <h1 class="hero-title reveal-up" style="animation-delay: 0.1s;">
-                        El futuro del agro es <br><span class="title-line">Botánico y Digital.</span>
+                        La revolución nace en <br><span class="title-line">Nuestra BioFábrica.</span>
                     </h1>
 
                     <p class="hero-subtitle reveal-up" style="animation-delay: 0.2s;">
-                        Liderando la transición hacia parcelas <em>Libres de Químicos</em> con la potencia del análisis de datos.
+                        Conectamos el conocimiento del campo con el poder de la <em>Alta Precisión Botánica</em>.
                     </p>
 
                     <p class="hero-description reveal-up" style="animation-delay: 0.35s;">
-                        BioNeural Solutions integra el talento agronómico puro con inteligencia molecular de vanguardia. Diseñamos insumos de altísima eficiencia comprobada.
+                        BioNeural Solutions integra el talento agronómico puro con biotecnología de vanguardia para entregar insumos cero residuos, 100% amigables con el productor y letales contra las plagas.
                     </p>
 
                     <div class="hero-cta reveal-up" style="animation-delay: 0.45s;">
-                        <a href="#catalogo" class="btn-primary">Ver Productos</a>
-                        <a href="#nosotros" class="btn-ghost">Nuestra BioFábrica 🡢</a>
+                        <a href="#catalogo" class="btn-primary">Ver Catálogo Biorracional</a>
                     </div>
                 </div>
             </div>
@@ -234,7 +234,7 @@
         <div class="container">
             <div class="footer-container">
                 <div class="footer-col-main">
-                    <img src="assets/logo.png" alt="BioNeural Plus Logo" class="footer-logo">
+                    <img src="assets/logo_header.webp" alt="BioNeural Plus Logo" class="footer-logo">
                     <p class="footer-tagline">Tecnología Inteligente. Agricultura Biorracional. Soluciones de precisión que transforman el campo y respetan la vida.</p>
                 </div>
                 
