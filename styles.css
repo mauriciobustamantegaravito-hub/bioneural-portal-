@@ -95,24 +95,19 @@
 
 /* ── ESTILOS DEL HERO CAMPESINOS ESPÉCIFICOS ── */
 .hero-campesinos {
+  min-height: 70vh !important; /* Banner gigante pero no de pantalla completa */
   background-image: url('assets/hero.webp') !important;
   background-size: cover !important;
-  /* Anclar la imagen abajo para que no se corten los galones en pantallas anchas */
+  /* Anclar al fondo para preservar los galones */
   background-position: center bottom !important;
-  background-attachment: scroll !important; /* Quitar fixed en móvil/desktop para no glitchear el cover */
+  background-attachment: scroll !important;
 }
 .hero-campesinos::before {
-  /* Filtro MUY leve solo a la izquierda para el texto, casi invisible */
-  background: linear-gradient(90deg, rgba(3,7,4,0.3) 0%, transparent 60%) !important;
+  /* Eliminar cualquier gradiente oscuro, la imagen va pura */
+  display: none !important;
 }
 
-/* Sombras fuertes al texto para compensar la falta de fondo oscuro */
-.hero-campesinos .hero-title, 
-.hero-campesinos .hero-subtitle, 
-.hero-campesinos .hero-description,
-.hero-campesinos .hero-badge {
-  text-shadow: 0 4px 20px rgba(0,0,0,0.9), 0 2px 8px rgba(0,0,0,0.7);
-}
+/* El nuevo texto (Intro) ya no necesita sombra gruesa porque va sobre fondo sólido */
 
 /* ── POTAMAX THEME ── */
 [data-theme="potamax"] {
