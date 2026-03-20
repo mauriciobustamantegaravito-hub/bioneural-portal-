@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="corporate">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BioNeural Solutions - El futuro del agro es biorracional. Soluciones botánicas impulsadas por Inteligencia Artificial desde Fresno, Tolima.">
+    <title>BioNeural Solutions | Biorracional e Inteligencia Artificial</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Orbitron for Titles, Montserrat/Outfit for clean corporate body -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&family=Orbitron:wght@400..900&family=Outfit:wght@300..900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Overlay de ruido/grano -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Canvas Global Background -->
+    <canvas id="globalCanvas" aria-hidden="true"></canvas>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="#" alt="BioNeural Plus Logo" class="logo-img" id="mainLogo" style="display:none;">
+                <span class="logo-text">BioNeural<span class="logo-highlight">Plus</span></span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="#nosotros" class="nav-link">Quiénes Somos</a></li>
+                    <li><a href="#ecosistema" class="nav-link">Ecosistema</a></li>
+                    <li><a href="#ai-agronomo" class="nav-link">IA Agrónomo</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <button class="btn-cta-header">Portal Distribuidores</button>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-vignette"></div>
+            
+            <div class="container relative z-10">
+                <div class="hero-content">
+                    <div class="hero-badge reveal-up">
+                        <span class="badge-dot"></span>
+                        Revolución Agrotecnológica
+                    </div>
+                    
+                    <h1 class="hero-title reveal-up" style="animation-delay: 0.1s;">
+                        El futuro del agro es <span class="title-line">Biorracional.</span>
+                    </h1>
+                    
+                    <p class="hero-description reveal-up" style="animation-delay: 0.2s;">
+                        Desde el corazón agrícola de Colombia, unimos el conocimiento del campo con el poder del <strong>Análisis Molecular</strong> y la <strong>Inteligencia Artificial</strong> para crear la siguiente generación de bioinsumos botánicos de alto rendimiento.
+                    </p>
+                    
+                    <div class="hero-cta reveal-up" style="animation-delay: 0.3s;">
+                        <a href="#ecosistema" class="btn-primary">
+                            Explorar Ecosistema
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                        </a>
+                        <a href="#nosotros" class="btn-outline">Nuestra Historia</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+                <span>Descubrir</span>
+                <div class="scroll-line"></div>
+            </div>
+            <div class="hero-bottom-fade"></div>
+        </section>
+
+        <!-- NOSOTROS (BIOFÁBRICA FRESNO) -->
+        <section class="about" id="nosotros">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-visual reveal-left">
+                        <!-- Futuristic representation of the bio-factory or landscape -->
+                        <div class="factory-glow"></div>
+                        <div class="glass-board">
+                            <div class="board-header">
+                                <span class="board-dot red"></span>
+                                <span class="board-dot yellow"></span>
+                                <span class="board-dot green"></span>
+                                <span class="board-title">BioFábrica_Fresno.dat</span>
+                            </div>
+                            <div class="board-body">
+                                <p class="code-line"><span class="code-keyword">Ubicación</span>: Fresno, Tolima</p>
+                                <p class="code-line"><span class="code-keyword">Operación</span>: Producción Biotecnológica</p>
+                                <p class="code-line"><span class="code-keyword">Alianza</span>: Asofrutos / Cooperación Técnica</p>
+                                <p class="code-line"><span class="code-keyword">Capacidad</span>: Biorreactores Alta Presión</p>
+                                <br>
+                                <p class="code-line dim">>> Inicializando extractos botánicos puros...</p>
+                                <p class="code-line highlight">>> Cero residualidad química detectada [OK]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-content reveal-right">
+                        <span class="section-tag">NUESTRO ORIGEN</span>
+                        <h2 class="section-title">Ciencia global,<br>arraigo local.</h2>
+                        
+                        <p class="section-text">
+                            Nacimos en Fresno, Tolima, entendiendo de primera mano las verdaderas necesidades de los agricultores colombianos frente a las crisis de plagas, hongos y altos costos de fertilizantes.
+                        </p>
+                        <p class="section-text">
+                            <strong>BioNeural Solutions</strong> no es solo una biofábrica tradicional; somos un laboratorio de constante innovación donde combinamos la eficiencia implacable y el poder destructivo natural de ingredientes como el Azufre, Potasio y el Neem con bases de datos gestionadas por modelos avanzados. Redefinimos el control de cultivos para que sea más letal contra la enfermedad y más sano para la tierra.
+                        </p>
+                        
+                        <div class="capability-list mt-4">
+                            <div class="capability-item">
+                                <div class="icon-wrap dark-green">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                </div>
+                                <div class="cap-text">Sin residuos peligrosos</div>
+                            </div>
+                            <div class="capability-item">
+                                <div class="icon-wrap dark-green">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                </div>
+                                <div class="cap-text">Integración IA Preventiva</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ECOSISTEMA (CATÁLOGO PRODUCTOS) -->
+        <section class="ecosystem bg-alt" id="ecosistema">
+            <div class="container">
+                <div class="section-header text-center reveal-up">
+                    <span class="section-tag">CATÁLOGO</span>
+                    <h2 class="section-title">Ecosistema<br>Biorracional.</h2>
+                    <p class="section-text mx-auto" style="max-width: 600px;">Nuestras líneas de alta pureza diseñadas para cubrir todo el espectro agronómico sin dejar trazas tóxicas.</p>
+                </div>
+
+                <div class="product-grid-4">
+                    <!-- SulphoMax -->
+                    <div class="product-card card-sulphomax reveal-up" style="animation-delay: 0.1s;">
+                        <div class="card-glow glow-gold"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Sulpho<span class="highlight-gold">Max</span></h3>
+                            <p class="card-desc">Caldo Sulfocálcico Premium. Acaricida, fungicida y corrector de suelos en una sola aplicación de alta solubilidad.</p>
+                            <a href="https://[TU_DOMINIO_DE_VERCEL]/index.html" target="_blank" class="card-link gold-link">
+                                Ver Especificaciones
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="link-arrow" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- PotaMax -->
+                    <div class="product-card card-potamax reveal-up" style="animation-delay: 0.2s;">
+                        <div class="card-glow glow-blue"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Pota<span class="highlight-blue">Max</span></h3>
+                            <p class="card-desc">Jabón Potásico concentrado. Detergente agrícola, asfixiante de membrana y removedor efectivo de fumaginas.</p>
+                            <a href="https://[TU_DOMINIO_DE_VERCEL]/potamax.html" target="_blank" class="card-link blue-link">
+                                Ver Especificaciones
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="link-arrow" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Nutriquel-Max -->
+                    <div class="product-card card-nutriquel reveal-up" style="animation-delay: 0.3s;">
+                        <div class="card-glow glow-emerald"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Nutriquel-<span class="highlight-emerald">Max</span></h3>
+                            <p class="card-desc">Complejo quelatado multimineral. Estimulación radicular de choque para recuperación inmediata de deficiencias.</p>
+                            <a href="https://[TU_DOMINIO_DE_VERCEL]/nutriquel.html" target="_blank" class="card-link emerald-link">
+                                Ver Especificaciones
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="link-arrow" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- EntoMax -->
+                    <div class="product-card card-entomax reveal-up" style="animation-delay: 0.4s;">
+                        <div class="card-glow glow-orange"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Ento<span class="highlight-orange">Max</span></h3>
+                            <p class="card-desc">Extracto Botánico de Neem Puro. Biorregulador anti-ecdisona, antialimentario y repelente de amplio espectro.</p>
+                            <a href="https://[TU_DOMINIO_DE_VERCEL]/entomax.html" target="_blank" class="card-link orange-link">
+                                Ver Especificaciones
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="link-arrow" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AGRÓNOMO VIRTUAL (TEASER) -->
+        <section class="ai-teaser" id="ai-agronomo">
+            <div class="ai-bg-grid"></div>
+            <div class="container text-center relative z-10">
+                <div class="teaser-badge reveal-up">PRÓXIMAMENTE</div>
+                <h2 class="teaser-title reveal-up">Agrónomo Virtual IA</h2>
+                <p class="teaser-text mx-auto reveal-up">
+                    Tu consultor experto 24/7 disponible por WhatsApp. Diagnóstico de cultivos mediante visión por computadora, cálculo de dosis inteligentes por IA y monitoreo predictivo de tu geografía. La siguiente evolución de la atención está casi lista.
+                </p>
+                <div class="ai-core-visual reveal-up">
+                    <div class="ai-orb">
+                        <div class="orb-ring orb-1"></div>
+                        <div class="orb-ring orb-2"></div>
+                        <div class="orb-center">
+                            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"></path><path d="M12 8v4l3 3"></path><path d="M12 22v-4"></path><path d="M12 6V2"></path><path d="M4 12H2"></path><path d="M22 12h-2"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col-main">
+                    <span class="logo-text footer-brand">BioNeural<span class="logo-highlight">Plus</span></span>
+                    <p class="footer-tagline mt-2">Tecnología Inteligente. Agricultura Biorracional. Soluciones de precisión que transforman el campo y respetan la vida.</p>
+                    <div class="footer-social mt-4">
+                        <a href="#" class="social-link" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                        <a href="#" class="social-link" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-heading">Ecosistema</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://[TU_DOMINIO_DE_VERCEL]/index.html">SulphoMax</a></li>
+                        <li><a href="https://[TU_DOMINIO_DE_VERCEL]/potamax.html">PotaMax</a></li>
+                        <li><a href="https://[TU_DOMINIO_DE_VERCEL]/nutriquel.html">Nutriquel-Max</a></li>
+                        <li><a href="https://[TU_DOMINIO_DE_VERCEL]/entomax.html">EntoMax</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contacto</h4>
+                    <ul class="footer-links">
+                        <li>Biofábrica Fresno, Tolima</li>
+                        <li>Colombia</li>
+                        <li>ventas@bioneuralplus.com</li>
+                        <li>+57 300 000 0000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p class="footer-copy">&copy; 2026 BioNeural Solutions S.A.S. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
