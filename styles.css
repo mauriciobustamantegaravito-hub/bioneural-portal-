@@ -93,17 +93,35 @@
               radial-gradient(ellipse 50% 70% at 80% 40%, rgba(34, 255, 122, 0.1) 0%, transparent 50%);
 }
 
-/* ── ESTILOS DEL HERO CAMPESINOS ESPÉCIFICOS ── */
+/* ── ESTILOS DEL HERO CAMPESINOS (VIDEO) ── */
 .hero-campesinos {
   min-height: 70vh !important; /* Banner gigante pero no de pantalla completa */
-  background-image: url('assets/hero.webp') !important;
-  background-size: cover !important;
-  /* Anclar al fondo para preservar los galones */
-  background-position: center bottom !important;
-  background-attachment: scroll !important;
+  background: var(--verde-oscuro) !important;
+  position: relative;
+  overflow: hidden;
 }
+
+/* Escalado y centrado perfecto para Móvil, Tablet y Desktop */
+.hero-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0; /* Al fondo */
+}
+
+/* Efecto viñeta cinematográfico para hacerlo ver premium */
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(3,7,4,0.35) 100%);
+  pointer-events: none;
+}
+
 .hero-campesinos::before {
-  /* Eliminar cualquier gradiente oscuro, la imagen va pura */
   display: none !important;
 }
 
