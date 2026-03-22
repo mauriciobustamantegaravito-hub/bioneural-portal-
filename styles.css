@@ -43,44 +43,42 @@
 
 /* ── CORP THEME (BIONEURAL PLUS MATRIZ) ── */
 [data-theme="corp"] {
-  --verde-oscuro:    #020503; /* Negro botánico profundo */
-  --verde-bosque:    #030C06;
-  --verde-medio:     #0F381D;
-  --verde-claro:     #1CE16A; /* Verde Neón principal */
+  --verde-oscuro:    #0D2818; 
+  --verde-bosque:    #1A4D2E;
+  --verde-medio:     #2E8B57;
+  --verde-claro:     #3DAA68;
 
-  /* Colores de Interfaz High-Tech */
-  --dorado:          #1CE16A; 
-  --dorado-bright:   #22FF7A;
-  --dorado-suave:    rgba(28, 225, 106, 0.12);
-  --dorado-glow:     rgba(28, 225, 106, 0.40);
+  /* Colores de Interfaz Premium */
+  --dorado:          #C8A227; 
+  --dorado-bright:   #F0C040;
+  --dorado-suave:    rgba(200, 162, 39, 0.12);
+  --dorado-glow:     rgba(200, 162, 39, 0.40);
 
-  --blanco:          #F0F7F2;
-  --texto:           #E0EAE2;
-  --texto-suave:     #A0B0A5;
+  --blanco:          #FFFFFF;
+  --crema:           #F4F7F4;
+  --texto:           #1E2E22;
+  --texto-suave:     #557060;
 
   /* Fondos Inmersivos */
-  --grad-hero:       linear-gradient(180deg, #020503 0%, #030C06 100%);
-  --grad-verde:      linear-gradient(135deg, #020503, #0F381D);
-  --grad-alt:        linear-gradient(180deg, #030C06 0%, #020503 100%);
+  --grad-hero:       linear-gradient(135deg, #071810 0%, #0D2818 50%, #1A4D2E 100%);
+  --grad-verde:      linear-gradient(135deg, #0D2818, #1A4D2E);
+  --grad-alt:        linear-gradient(180deg, #F4F7F4 0%, #EBF2EC 100%);
   
-  --shadow-card:     0 12px 40px rgba(0, 0, 0, 0.6);
-  --shadow-deep:     0 30px 80px rgba(0, 0, 0, 0.8);
+  --shadow-card:     0 12px 40px rgba(13, 40, 24, 0.08); /* Sombra suave para fondo blanco */
+  --shadow-deep:     0 30px 80px rgba(13, 40, 24, 0.15);
 }
 
 [data-theme="corp"] body {
-  background-color: var(--verde-oscuro);
-  background-image: 
-    radial-gradient(circle at 15% 15%, rgba(28, 225, 106, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 85% 65%, rgba(28, 225, 106, 0.03) 0%, transparent 50%);
+  background-color: var(--crema);
   color: var(--texto);
 }
 
 [data-theme="corp"] .title-line {
-  background: linear-gradient(100deg, #FFFFFF 0%, #1CE16A 45%, #22FF7A 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
+  background: none;
+  -webkit-text-fill-color: var(--verde-oscuro);
+  color: var(--verde-oscuro);
 }
-[data-theme="corp"] .title-sup { color: #1CE16A; -webkit-text-fill-color: #1CE16A; }
+[data-theme="corp"] .title-sup { color: var(--verde-oscuro); -webkit-text-fill-color: var(--verde-oscuro); }
 [data-theme="corp"] .hero::before {
   background:
     radial-gradient(ellipse 70% 70% at 70% 50%, rgba(28, 225, 106, 0.12) 0%, transparent 60%),
@@ -98,7 +96,7 @@
   );
 }
 [data-theme="corp"] .science-bg {
-  background: radial-gradient(ellipse 60% 70% at 85% 55%, rgba(23, 63, 35, 0.08) 0%, transparent 55%);
+  background: transparent;
 }
 [data-theme="corp"] .cta-banner-bg::before {
   background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(28, 225, 106, 0.15) 0%, transparent 60%),
@@ -328,7 +326,7 @@ ul { list-style: none; }
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 3; /* Aumentado para sobreponerse sutilmente a secciones con fondo */
+  z-index: 0; /* Detrás del video y del contenido, pero frente al body */
 }
 
 /* ── HEADER ── */
@@ -481,8 +479,8 @@ ul { list-style: none; }
 /* Contenido hero */
 .hero-content {
   position: relative; z-index: 5;
-  padding-top: var(--header-h);
-  max-width: 580px;
+  padding-top: 1rem; /* El header ya fue compensado en hero-campesinos */
+  max-width: 800px; margin: 0 auto; text-align: center;
 }
 
 .hero-badge {
@@ -602,27 +600,31 @@ ul { list-style: none; }
 }
 @keyframes scrollPulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
 
-/* ── MEJORA DE CARDS CATÁLOGO (CORP) ── */
+/* ── MEJORA DE CARDS CATÁLOGO (CORP - CLEAR PREMIUM) ── */
 [data-theme="corp"] .catalog-card {
-    background: rgba(10, 25, 15, 0.4);
+    background: rgba(255, 255, 255, 0.4); 
+    color: var(--verde-oscuro);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(28, 225, 106, 0.15);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(26, 77, 46, 0.1); 
+    border-radius: var(--radius-card);
     transition: all 0.5s var(--ease-out);
     position: relative;
     overflow: hidden;
+    box-shadow: 0 10px 30px rgba(13, 40, 24, 0.05);
 }
 
 [data-theme="corp"] .catalog-card:hover {
-    background: rgba(15, 45, 25, 0.6);
-    border-color: var(--verde-claro);
-    box-shadow: 0 0 40px rgba(28, 225, 106, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--dorado);
+    box-shadow: 0 20px 40px rgba(13, 40, 24, 0.1);
     transform: translateY(-12px) scale(1.02);
 }
 
 [data-theme="corp"] .catalog-card::after {
     content: '';
     position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-    background: radial-gradient(circle, rgba(28, 225, 106, 0.08) 0%, transparent 60%);
+    background: radial-gradient(circle, rgba(200, 162, 39, 0.05) 0%, transparent 60%); /* Resplandor dorado suave */
     opacity: 0; transition: opacity 0.5s; pointer-events: none;
 }
 
@@ -631,12 +633,40 @@ ul { list-style: none; }
 }
 
 [data-theme="corp"] .catalog-title {
-    color: #FFFFFF;
-    text-shadow: 0 0 15px rgba(28, 225, 106, 0.4);
+    color: var(--verde-oscuro);
+    text-shadow: none;
 }
 
 [data-theme="corp"] .catalog-desc {
     color: var(--texto-suave);
+}
+
+/* ── CORP PRESENTATION LOGO ── */
+.brand-text {
+    font-family: var(--font-head); /* Montserrat - Fuente elegante y oficial */
+    font-size: 1.65rem; /* Ajustado para que acople con el tamaño del logo nuevo de 180px */
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    /* Quitamos el text-transform uppercase si Montserrat queda mejor normal, dejémoslo según el texto original "BioNeural" */
+}
+.brand-bio {
+    color: var(--verde-oscuro);
+}
+.brand-sol {
+    background: var(--grad-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.brand-slogan {
+    font-family: var(--font-head);
+    font-size: 0.75rem; /* Más sutil para balancear la marca */
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--verde-claro); /* Un verde un poco más oscuro o llamativo */
+    margin-top: 0.5rem;
 }
 
 /* ── PRODUCT COLORS (CORP THEME ACCENTS) ── */
@@ -678,14 +708,18 @@ ul { list-style: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   font-family: var(--font-head);
   font-size: .85rem; font-weight: 700; letter-spacing: .5px;
-  color: #000; /* Negro puro para máximo contraste con el neón */
-  background: var(--dorado-bright);
+  color: var(--blanco); /* Blanco brillante */
+  background: var(--verde-oscuro); /* Verde elegante para contrastar fondo claro */
   padding: .88rem 2.2rem;
   border-radius: var(--radius-btn);
   cursor: pointer; position: relative; overflow: hidden;
-  transition: transform .35s var(--ease-spring), box-shadow .35s ease;
+  transition: transform .35s var(--ease-spring), box-shadow .35s ease, background 0.3s;
   border: none;
-  box-shadow: 0 0 30px rgba(28, 225, 106, 0.3);
+  box-shadow: 0 6px 20px rgba(13, 40, 24, 0.3);
+}
+.btn-primary:hover {
+    background: var(--verde-bosque);
+    box-shadow: 0 12px 30px rgba(13, 40, 24, 0.4);
 }
 .btn-primary::before {
   content: ''; position: absolute; inset: 0;
@@ -762,7 +796,7 @@ section { position: relative; z-index: 1; padding: 7rem 0; }
 .section-text em { color: var(--verde-medio); font-style: normal; font-weight: 600; }
 
 /* ── PRODUCTO ── */
-.product-intro { background: var(--blanco); }
+.product-intro { background: transparent !important; }
 .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
 .product-image-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
 .product-glow {
@@ -792,40 +826,62 @@ section { position: relative; z-index: 1; padding: 7rem 0; }
 .feature-icon { color: var(--dorado); flex-shrink: 0; margin-top: .1rem; }
 
 /* ── BENEFICIOS ── */
-.benefits { background: var(--grad-alt); }
+.benefits { background: transparent; } /* Hacemos transparente para que las partículas brillen */
 .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3.5rem; }
 
 .benefit-card {
   position: relative;
-  background: var(--blanco);
-  border: 1px solid rgba(26,77,46,0.08);
-  border-radius: var(--radius-card); padding: 2.5rem 2rem;
-  overflow: hidden; cursor: default;
-  transition: transform .45s var(--ease-out), box-shadow .45s ease, border-color .45s ease;
+  background: #FFFFFF;
+  color: var(--verde-oscuro);
+  border: 5px solid transparent;
+  border-radius: 15px 15px 50% 50% / 15px 15px 25% 25%;
+  padding: 3rem 2.5rem 4rem 2.5rem;
+  overflow: hidden; cursor: pointer;
+  transition: transform .4s var(--ease-spring), box-shadow .4s ease, border-color 1.5s ease-in-out;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* clean shadow for a white card */
+  z-index: 1;
 }
-.benefit-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-deep); border-color: rgba(200,162,39,0.35); }
-.benefit-card-glow {
+
+/* Animación de Borde que aparece despacio */
+.benefit-card.visible {
+  border-color: var(--verde-oscuro);
+}
+
+/* Textura sutil superpuesta */
+.benefit-card::before {
+  content: '';
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at top, rgba(200,162,39,0.07) 0%, transparent 60%);
-  opacity: 0; transition: opacity .4s;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath fill='%231A4D2E' fill-opacity='0.03' d='M0 0h20v20H0zM20 20h20v20H20z'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  z-index: -1;
+  pointer-events: none;
 }
-.benefit-card:hover .benefit-card-glow { opacity: 1; }
+
+.benefit-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 25px 45px rgba(26, 77, 46, 0.15);
+  border-color: var(--verde-claro);
+}
+
+.benefit-card > * { position: relative; z-index: 2; }
+.benefit-card-glow { opacity: 0; }
 .benefit-card::after {
   content: ''; position: absolute;
   top: 0; left: -100%; width: 100%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
   transition: left .6s ease;
 }
 .benefit-card:hover::after { left: 100%; }
 
 .benefit-icon-wrap {
   width: 68px; height: 68px;
-  background: rgba(26,77,46,0.07); border-radius: 14px;
+  background: rgba(255,255,255,0.3); border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 1.5rem;
   transition: background .3s, transform .3s var(--ease-spring);
+  color: var(--verde-oscuro); /* Icono oscuro para resaltar sobre dorado */
 }
-.benefit-card:hover .benefit-icon-wrap { background: rgba(200,162,39,0.14); transform: scale(1.1) rotate(-3deg); }
+.benefit-card:hover .benefit-icon-wrap { background: rgba(255,255,255,0.5); transform: scale(1.1) rotate(-3deg); }
 .benefit-icon { width: 42px; height: 42px; object-fit: contain; }
 
 .benefit-title {
@@ -833,7 +889,7 @@ section { position: relative; z-index: 1; padding: 7rem 0; }
   font-size: 1.02rem; font-weight: 700;
   color: var(--verde-oscuro); margin-bottom: .75rem;
 }
-.benefit-text { font-size: .93rem; color: #587060; line-height: 1.75; margin-bottom: 1.25rem; }
+.benefit-text { font-size: .95rem; color: var(--verde-oscuro); line-height: 1.75; margin-bottom: 1.25rem; font-weight: 500; }
 .benefit-tag {
   font-family: var(--font-head);
   font-size: .68rem; letter-spacing: .8px;
@@ -858,7 +914,7 @@ section { position: relative; z-index: 1; padding: 7rem 0; }
 .highlight-divider { width: 1px; height: 48px; background: rgba(255,255,255,0.1); }
 
 /* ── CIENCIA ── */
-.science { background: var(--blanco); }
+.science { background: transparent !important; }
 .science-bg {
   position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse 60% 70% at 85% 55%, rgba(26,77,46,0.04) 0%, transparent 55%);

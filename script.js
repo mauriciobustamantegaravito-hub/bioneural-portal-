@@ -23,11 +23,11 @@
 
   const isCorp = document.documentElement.getAttribute('data-theme') === 'corp';
   const COLORS = isCorp ? [
-    'rgba(28, 225, 106,',  // verde neón
-    'rgba(34, 255, 122,',  // verde ultrabrillante
-    'rgba(240, 255, 245,', // blanco menta
-    'rgba(15, 56, 29,',    // verde bosque
-    'rgba(28, 225, 106,'   // verde neón (repetido)
+    'rgba(26, 188, 84,',   // Verde Neón / Vibrante (Contraste alto en blanco)
+    'rgba(13, 40, 24,',    // Verde Profundo (Súper nitidez corporativa)
+    'rgba(26, 77, 46,',    // Verde Bosque
+    'rgba(200, 162, 39,',  // Dorado acentuado
+    'rgba(30, 215, 96,'    // Esmeralda Vivo
   ] : [
     'rgba(200,162,39,',   // dorado
     'rgba(240,192,64,',   // dorado brillante
@@ -48,20 +48,22 @@
 
   function buildParticles() {
     particles = [];
-    // Densidad adaptada al tamaño de la página
-    const count = Math.min(Math.floor((W * H) / 28000), 160);
+    // Red Bio-Botánica requiere más nodos para las conexiones
+    const count = isCorp ? 130 : Math.min(Math.floor((W * H) / 28000), 160);
+    const speedFactor = isCorp ? 1.4 : 1; // Mayor fluidez y energía
     for (let i = 0; i < count; i++) {
-      const r = Math.random() * 3 + 1;
+      const r = isCorp ? (Math.random() * 2.2 + 0.8) : (Math.random() * 3 + 1);
       particles.push({
         x: Math.random() * W,
         y: Math.random() * H,
         r,
-        vx: (Math.random() - 0.5) * .35,
-        vy: (Math.random() - 0.5) * .25,
+        vx: (Math.random() - 0.5) * 0.9 * speedFactor,
+        vy: (Math.random() - 0.5) * 0.9 * speedFactor,
         color: COLORS[Math.floor(Math.random() * COLORS.length)],
-        alpha: Math.random() * .45 + .12,
+        // MUCHO más contraste. Para CORP, alfa entre 0.6 y 1.0. Otros temas, más suave.
+        alpha: isCorp ? (Math.random() * 0.5 + 0.6) : (Math.random() * .45 + .12),
         pulse: Math.random() * Math.PI * 2,
-        pulseSpeed: .008 + Math.random() * .014,
+        pulseSpeed: (.008 + Math.random() * .014) * speedFactor,
       });
     }
   }
@@ -71,21 +73,30 @@
 
     particles.forEach(p => {
       p.pulse += p.pulseSpeed;
-      const a = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
+      // Alfa alto fijo + leve oscilación
+      const a = isCorp ? (p.alpha * (0.85 + 0.15 * Math.sin(p.pulse))) : (p.alpha * (0.7 + 0.3 * Math.sin(p.pulse)));
 
-      // Glow halo
-      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
-      grad.addColorStop(0, p.color + (a * .7).toFixed(2) + ')');
-      grad.addColorStop(1, p.color + '0)');
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * 6, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
+      // Eliminamos el Glow "borroso/nublado" para el tema Corp, solo renderizamos formas nítidas
+      if (!isCorp) {
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
+          grad.addColorStop(0, p.color + (a * 0.7).toFixed(2) + ')');
+          grad.addColorStop(1, p.color + '0)');
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 6, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+      }
 
-      // Core dot
+      // Core dot / Nodos Nítidos de la red botánica
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.color + a.toFixed(2) + ')';
+      if (isCorp) {
+          // Hojas geométricas muy definidas y sin glow borroso
+          ctx.ellipse(p.x, p.y, p.r * 4, p.r * 1.5, p.pulse, 0, Math.PI * 2);
+          ctx.fillStyle = p.color + a.toFixed(2) + ')';
+      } else {
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color + (a + 0.2).toFixed(2) + ')';
+      }
       ctx.fill();
 
       // Move
@@ -99,19 +110,27 @@
       if (p.y > H + 10) p.y = -10;
     });
 
-    // Subtle connection lines between nearby particles (brand-colored)
+    // Bio-Network Connections!
     for (let i = 0; i < particles.length; i++) {
       for (let j = i + 1; j < particles.length; j++) {
         const dx = particles[i].x - particles[j].x;
         const dy = particles[i].y - particles[j].y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120) {
-          const a = (1 - dist / 120) * 0.07;
+        
+        // El tema Corp usa la Red Conectiva Extendida
+        const maxDist = isCorp ? 170 : 120; // Ligeramente más distancia para más conexión
+        
+        if (dist < maxDist) {
+          // Mayor intensidad general en la línea para el tema Corp para combatir el fondo claro
+          const a = (1 - dist / maxDist) * (isCorp ? 0.45 : 0.07);
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(200,162,39,${a.toFixed(3)})`;
-          ctx.lineWidth = .6;
+          // Color verde sólido o brillante, altamente contrastante
+          ctx.strokeStyle = isCorp 
+              ? `rgba(26, 188, 84,${a.toFixed(3)})` 
+              : `rgba(200,162,39,${a.toFixed(3)})`;
+          ctx.lineWidth = isCorp ? 1.2 : 0.6; // Líneas un poco más gruesas
           ctx.stroke();
         }
       }

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="nutriquel">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutriquel-Max™ — Fertilizante Foliar Biorracional</title>
+    <meta name="description" content="Nutriquel-Max™ es un complejo líquido concentrado de micronutrientes esenciales, quelatados orgánicamente para máxima asimilación.">
+    <!-- Favicon y App Icons -->
+    <link rel="icon" type="image/webp" href="assets/favicon.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles-products.css">
+</head>
+<body>
+
+    <!-- Grain overlay (sutil, aplicado a toda la página) -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Canvas de partículas global (corre por toda la página) -->
+    <canvas id="globalCanvas" aria-hidden="true"></canvas>
+
+    <!-- ══════════════════════════════════
+         HEADER
+    ══════════════════════════════════ -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#hero" class="logo" aria-label="BioNeural Solutions – Inicio">
+                <img src="assets/logo_header.webp" alt="BioNeural Solutions Logo" class="logo-img">
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="#hero"      class="nav-link" data-section="hero">Inicio</a></li>
+                    <li class="nav-dropdown">
+                        <span class="nav-link dropdown-toggle" style="cursor: pointer;">Nuestros Productos ▾</span>
+                        <ul class="dropdown-menu">
+                            <li><a href="./index.html" class="dropdown-link">← Volver al Portal</a></li>
+                            <li><a href="./sulphomax.html" class="dropdown-link">Sulphomax™</a></li>
+                            <li><a href="./potamax.html" class="dropdown-link">PotaMax</a></li>
+                            <li><a href="./nutriquel.html" class="dropdown-link">Nutriquel-Max™</a></li>
+                            <li><a href="./entomax.html" class="dropdown-link">EntoMax™</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#product"   class="nav-link" data-section="product">Producto</a></li>
+                    <li><a href="#benefits"  class="nav-link" data-section="benefits">Beneficios</a></li>
+                    <li><a href="#science"   class="nav-link" data-section="science">Ciencia</a></li>
+                    <li><a href="#specs"     class="nav-link" data-section="specs">Ficha Técnica</a></li>
+                    <li><a href="#contact"   class="nav-link" data-section="contact">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://wa.me/573213657236?text=Hola%20BioNeural%20Solutions,%20quiero%20solicitar%20una%20cotización" target="_blank" rel="noopener noreferrer" class="btn-cta-header">Solicitar Cotización</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════
+         HERO — animación canvas propia
+    ══════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <!-- Canvas 3D animado en verde/dorado (reemplaza al Spline) -->
+        <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+        <!-- Degradados que fusionan el canvas con el fondo verde -->
+        <div class="hero-vignette"     aria-hidden="true"></div>
+        <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+        <!-- Contenido hero -->
+        <div class="hero-content container">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Bio Neural Solutions · Biotecnología Premium
+            </div>
+
+            <h1 class="hero-title">
+                <span class="title-line">NUTRIQUEL MAX</span><sup class="title-sup">™</sup>
+            </h1>
+
+            <p class="hero-subtitle">
+                El Poder Absoluto de la Savia<br>
+                <em>Complejo de Micronutrientes Quelatados</em>
+            </p>
+
+            <p class="hero-description">
+                <strong>Fertilizante Foliar Biorracional de alta biodisponibilidad.</strong> Avanzada formulación que garantiza una máxima asimilación y sistemia, corrigiendo de manera rápida deficiencias nutricionales múltiples.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#product"  class="btn-primary">Descubrir Producto</a>
+                <a href="https://wa.me/573213657236?text=Hola%20BioNeural%20Solutions,%20quiero%20hacer%20un%20pedido%20de%20Nutriquel-Max" target="_blank" rel="noopener noreferrer" class="btn-secondary">Hacer pedido</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-row">
+                        <span class="stat-number" data-target="100">0</span>
+                        <span class="stat-unit">%</span>
+                    </div>
+                    <span class="stat-label">Quelatación Orgánica</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-row">
+                        <span class="stat-number" data-target="3">0</span>
+                        <span class="stat-unit">×</span>
+                    </div>
+                    <span class="stat-label">Acción Shock</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-row">
+                        <span class="stat-number" data-target="100">0</span>
+                        <span class="stat-unit">%</span>
+                    </div>
+                    <span class="stat-label">Asimilación Sisémica</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicador scroll -->
+        <a href="#product" class="scroll-indicator" aria-label="Continuar">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </a>
+    </section>
+
+    <!-- ══════════════════════════════════
+         PRODUCTO
+    ══════════════════════════════════ -->
+    <section class="product-intro" id="product">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-image-wrap reveal-left">
+                    <div class="product-glow"></div>
+                    <picture>
+                        <source srcset="assets/nutriquel_hero.webp" type="image/webp">
+                        <img src="assets/nutriquel_hero.webp" alt="Complejo Nutriquel" class="product-img float-element" loading="lazy">
+                    </picture>
+                    <div class="product-label">
+                        <span>🧪</span> Quelación Orgánica Fúlvica
+                    </div>
+                </div>
+
+                <div class="product-info reveal-right">
+                    <span class="section-tag">EL PRODUCTO</span>
+                    <h2 class="section-title">Fórmula Sistémica.<br>Nutrición Total.</h2>
+                    <p class="section-text">
+                        <strong>Nutriquel-Max™</strong> es un complejo líquido concentrado de micronutrientes esenciales (Fe, Zn, Mn, etc), 
+                        quelatados orgánicamente con Ácidos Fúlvicos y Ácido Cítrico.
+                    </p>
+                    <p class="section-text">
+                        Esta avanzada formulación biorracional asegura una <strong>rápida asimilación y sistemia</strong> en la planta, 
+                        ejerciendo un poderoso efecto bioestimulante que los quelatos sintéticos no pueden lograr.
+                    </p>
+                    <ul class="product-features">
+                        <li class="feature-item"><span class="feature-icon">✦</span> Acción Rápida (Shock): penetración y traslocación inmediata.</li>
+                        <li class="feature-item"><span class="feature-icon">✦</span> Corrección extrema de clorosis, manchas foliares y caída de flor.</li>
+                        <li class="feature-item"><span class="feature-icon">✦</span> Alta Biodisponibilidad: Evita el bloqueo de elementos en mezclas.</li>
+                        <li class="feature-item"><span class="feature-icon">✦</span> Envases de 1L, 4L (Galón) y Caneca de 20L.</li>
+                    </ul>
+                    <a href="#specs" class="btn-outline">Ver Ficha Técnica</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         BENEFICIOS
+    ══════════════════════════════════ -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">BENEFICIOS CLAVE</span>
+                <h2 class="section-title">Protección total.<br>Resultados reales.</h2>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card reveal-up" style="--delay:0s">
+                    <div class="benefit-card-glow"></div>
+                    <div class="benefit-icon-wrap">
+                        <picture>
+                            <source srcset="assets/nutriquel_nutrition.webp" type="image/webp">
+                            <img src="assets/nutriquel_nutrition.webp" alt="Calidad Cosecha" class="benefit-icon" loading="lazy">
+                        </picture>
+                    </div>
+                    <h3 class="benefit-title">🛡️ Alta Biodisponibilidad</h3>
+                    <p class="benefit-text">El avanzado agente quelante orgánico evita el bloqueo de los metales en el suelo o en tanque de mezcla, facilitando la entrada celular directa.</p>
+                    <div class="benefit-tag">Sin Bloqueos</div>
+                </div>
+
+                <div class="benefit-card reveal-up" style="--delay:0.15s">
+                    <div class="benefit-card-glow"></div>
+                    <div class="benefit-icon-wrap">
+                        <picture>
+                            <source srcset="assets/nutriquel_shield.webp" type="image/webp">
+                            <img src="assets/nutriquel_shield.webp" alt="Nutrición Foliar" class="benefit-icon" loading="lazy">
+                        </picture>
+                    </div>
+                    <h3 class="benefit-title">⚡ Acción Rápida (Shock)</h3>
+                    <p class="benefit-text">Por su tamaño molecular, genera una rápida penetración foliar y traslocación en la planta recuperando déficits en tiempo récord.</p>
+                    <div class="benefit-tag">Respuesta Inmediata</div>
+                </div>
+
+                <div class="benefit-card reveal-up" style="--delay:0.3s">
+                    <div class="benefit-card-glow"></div>
+                    <div class="benefit-icon-wrap">
+                        <picture>
+                            <source srcset="assets/nutriquel_stimulant.webp" type="image/webp">
+                            <img src="assets/nutriquel_stimulant.webp" alt="Efecto Bioestimulante" class="benefit-icon" loading="lazy">
+                        </picture>
+                    </div>
+                    <h3 class="benefit-title">🌱 Efecto Bioestimulante</h3>
+                    <p class="benefit-text">Su base de ácidos fúlvicos aporta carbono asimilable reactivo, estimulando aceleradamente el desarrollo radicular y la fotosíntesis general.</p>
+                    <div class="benefit-tag">Metabolismo Activo</div>
+                </div>
+            </div>
+
+            <div class="benefit-highlight reveal-up">
+                <div class="highlight-item">
+                    <span class="highlight-value">10–15 cc</span>
+                    <span class="highlight-label">por Litro (Foliar)</span>
+                </div>
+                <div class="highlight-divider"></div>
+                <div class="highlight-item">
+                    <span class="highlight-value">100%</span>
+                    <span class="highlight-label">Soluble en Agua</span>
+                </div>
+                <div class="highlight-divider"></div>
+                <div class="highlight-item">
+                    <span class="highlight-value">ÓPTIMO</span>
+                    <span class="highlight-label">Protección contra insolubilización</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         CIENCIA
+    ══════════════════════════════════ -->
+    <section class="science" id="science">
+        <div class="science-bg" aria-hidden="true"></div>
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">LA CIENCIA</span>
+                <h2 class="section-title">Biotecnología<br>de precisión.</h2>
+            </div>
+
+            <div class="science-layout">
+                <div class="science-visual-wrap reveal-left">
+                    <div class="molecular-ring molecular-ring-1" aria-hidden="true"></div>
+                    <div class="molecular-ring molecular-ring-2" aria-hidden="true"></div>
+                    <div class="molecular-ring molecular-ring-3" aria-hidden="true"></div>
+                    <picture>
+                        <source srcset="assets/nutriquel_bottle.webp" type="image/webp">
+                        <img src="assets/nutriquel_bottle.webp" alt="Galón Nutriquel" class="molecular-img float-element" loading="lazy">
+                    </picture>
+                    <div class="molecule-formula" style="display:none;"></div>
+                </div>
+
+                <div class="science-points reveal-right">
+                    <div class="science-point">
+                        <div class="point-number">01</div>
+                        <div class="point-content">
+                            <h3>Aseguramiento de Biodisponibilidad</h3>
+                            <p>Los metales esenciales (Hierro, Zinc, Manganeso) se "secuestran" temporalmente dentro del anillo orgánico, volviéndose eléctricamente neutros y no reactivos.</p>
+                        </div>
+                    </div>
+                    <div class="science-point">
+                        <div class="point-number">02</div>
+                        <div class="point-content">
+                            <h3>Ácidos Fúlvicos y Cítricos</h3>
+                            <p>Actúan como el vehículo perfecto (quelante). Por su bajísimo peso molecular ingresan sin gasto energético por las membranas celulares llevándose los metales consigo.</p>
+                        </div>
+                    </div>
+                    <div class="science-point">
+                        <div class="point-number">03</div>
+                        <div class="point-content">
+                            <h3>Metabolismo Radicular</h3>
+                            <p>Además de la nutrición metálica, los ácidos orgánicos actúan como bioestimulantes promoviendo crecimiento de pelos absorbentes y estimulando el metabolismo general.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         FICHA TÉCNICA
+    ══════════════════════════════════ -->
+    <section class="specs" id="specs">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">FICHA TÉCNICA</span>
+                <h2 class="section-title">Especificaciones<br>de precisión.</h2>
+            </div>
+
+            <div class="specs-layout">
+                <div class="specs-table-wrap reveal-left">
+                    <table class="specs-table">
+                        <thead><tr><th>Parámetro</th><th>Valor</th></tr></thead>
+                        <tbody>
+                            <tr><td>Nombre comercial</td><td>Nutriquel-Max™</td></tr>
+                            <tr><td>Presentación</td><td>1 L, Galón (4 L) y Caneca de 20 L</td></tr>
+                            <tr><td>Categoría</td><td>Fertilizante Foliar Biorracional</td></tr>
+                            <tr><td>Agentes Quelantes</td><td>Ácidos Fúlvicos, Ácido Cítrico</td></tr>
+                            <tr><td>pH</td><td>Ligeramente ácido</td></tr>
+                            <tr><td>Solubilidad</td><td>100% soluble en agua</td></tr>
+                            <tr><td>Composición</td><td>Micronutrientes Quelatados (Mix)</td></tr>
+                            <tr><td>Apariencia</td><td>Líquido soluble oscuro/ambarino</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="accordion" id="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header" aria-expanded="false">
+                                <span>Análisis Garantizado</span><span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <p>Complejo de Micronutrientes (Fe, Zn, Mn) — <strong>Alta Concentración</strong></p>
+                                <p>Ácidos Fúlvicos — <strong>(Agente Bioestimulante y Quelante)</strong></p>
+                                <p>Ácido Cítrico — <strong>(Agente Quelante Orgánico)</strong></p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header" aria-expanded="false">
+                                <span>Instrucciones de Uso (Dosis)</span><span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <p><strong>Foliar General:</strong> 10 a 15 cc por Litro de agua.</p>
+                                <p><strong>Caneca 200L:</strong> 2 a 3 Litros por Hectárea (dependiendo de la boquilla).</p>
+                                <p><strong>Momento de aplicación:</strong> Activo crecimiento, pre-floración o inicio de síntomas carenciales.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header" aria-expanded="false">
+                                <span>Compatibilidad y Precauciones</span><span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <p><strong>Compatibilidad:</strong> Se puede mezclar con insecticidas, PotaMax y Sulphomax.</p>
+                                <p><strong>Mezcla:</strong> Llenar tanque a la mitad, agregar dosis, agitar y completar.</p>
+                                <p><strong>Recomendación:</strong> Realizar prueba previa con alcalinos fuertes o aceites minerales. Aplicar en horas frescas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specs-image-wrap reveal-right">
+                    <div class="specs-glow"></div>
+                    <picture>
+                        <source srcset="assets/nutriquel_bottle.webp" type="image/webp">
+                        <img src="assets/nutriquel_bottle.webp" alt="Bidón Nutriquel Transparente" class="specs-product-img float-element" loading="lazy">
+                    </picture>
+                    <div class="specs-badge">
+                        <span>✓</span> Asimilación Instantánea
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         CTA BANNER
+    ══════════════════════════════════ -->
+    <section class="cta-banner">
+        <div class="cta-banner-bg" aria-hidden="true"></div>
+        <div class="container">
+            <div class="cta-banner-content reveal-up">
+                <h2 class="cta-banner-title">¿Listo para aplicar<br>nutrición biorracional premium?</h2>
+                <p class="cta-banner-text">Nutriquel-Max™ — La perfecta sinergia entre quelatación orgánica rápida y bioestimulación profunda.</p>
+                <div class="cta-banner-actions">
+                    <a href="https://wa.me/573213657236?text=Hola%20BioNeural%20Solutions,%20estoy%20interesado%20en%20comprar%20Nutriquel-Max" target="_blank" rel="noopener noreferrer" class="btn-primary btn-xl">Comprar Ahora</a>
+                    <a href="https://wa.me/573213657236?text=Hola%20BioNeural%20Solutions,%20quisiera%20hablar%20con%20un%20especialista" target="_blank" rel="noopener noreferrer" class="btn-ghost">Hablar con un especialista →</a>
+                </div>
+                <div class="cta-trust-badges">
+                    <div class="trust-badge"><span>🚚</span><span>Envío rápido garantizado</span></div>
+                    <div class="trust-badge"><span>🔬</span><span>Soporte técnico agrónomo</span></div>
+                    <div class="trust-badge"><span>✅</span><span>Garantía de calidad</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         CONTACTO
+    ══════════════════════════════════ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <span class="section-tag">CONTACTO</span>
+                    <h2 class="section-title">Hablemos de<br>tus cultivos.</h2>
+                    <p class="section-text">Nuestro equipo de especialistas agrícolas está disponible para asesorarte en la aplicación óptima de Nutriquel-Max™.</p>
+                    <div class="contact-details">
+                        <div class="contact-detail"><span class="detail-icon">📧</span><span>info@bioneural.com</span></div>
+                        <div class="contact-detail"><span class="detail-icon">📞</span><span>+57 321 365 7236</span></div>
+                        <div class="contact-detail"><span class="detail-icon">🌿</span><span>Bio Neural Solutions</span></div>
+                    </div>
+                    <div class="contact-logo-wrap">
+                        <img src="assets/logo_header.webp" alt="Bio Neural Solutions" class="contact-logo" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap reveal-right">
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
+                            <span class="form-error" id="nameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                            <span class="form-error" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+57 300 000 0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="crop">Cultivo principal</label>
+                            <input type="text" id="crop" name="crop" placeholder="Ej: Uva, Rosa, Papa...">
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label for="message">Mensaje o consulta</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Cuéntanos sobre tu proyecto..." required></textarea>
+                            <span class="form-error" id="messageError"></span>
+                        </div>
+                        <button type="submit" class="btn-primary btn-submit" id="submitBtn">
+                            <span class="btn-text">Enviar Mensaje</span>
+                            <span class="btn-loading" aria-hidden="true"></span>
+                        </button>
+                        <div class="form-success" id="formSuccess" aria-live="polite">
+                            ✅ ¡Mensaje enviado! Nos pondremos en contacto contigo pronto.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         FOOTER
+    ══════════════════════════════════ -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="assets/logo_header.webp" alt="Bio Neural Solutions" class="footer-logo" loading="lazy">
+                <p class="footer-tagline">Biotecnología agrícola de precisión para el campo del siglo XXI.</p>
+            </div>
+            <div class="footer-nav">
+                <h4 class="footer-heading">Navegación</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#product">Producto</a></li>
+                    <li><a href="#benefits">Beneficios</a></li>
+                    <li><a href="#science">Ciencia</a></li>
+                    <li><a href="#specs">Ficha Técnica</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 class="footer-heading">Contacto</h4>
+                <ul class="footer-links">
+                    <li>Bio Neural Solutions</li>
+                    <li><a href="mailto:info@bioneural.com">info@bioneural.com</a></li>
+                    <li><a href="tel:+573213657236">+57 321 365 7236</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p class="footer-copy">© 2026 Bio Neural Solutions. Todos los derechos reservados.</p>
+                <p class="footer-legal">Nutriquel-Max™ es una marca registrada de Bio Neural Solutions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="nutriquel.js" defer></script>
+</body>
+</html>
