@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sulphomax™ - Bioracional Integral: Escudo y Nutrición Premium</title>
+    <meta name="description" content="Solución bioracional avanzada que combina control de plagas y acción como precursor de proteínas">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Sticky -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo glass-2 float-element">
+                <div class="logo-text shimmer-text">SULPHOMAX™</div>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#" class="nav-link active">Inicio</a></li>
+                    <li><a href="#" class="nav-link">Producto</a></li>
+                    <li><a href="#" class="nav-link">Beneficios</a></li>
+                    <li><a href="#" class="nav-link">Ciencia</a></li>
+                    <li><a href="#" class="nav-link">Ficha Técnica</a></li>
+                    <li><a href="#" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="cta-primary">SOLICITAR COTIZACIÓN</button>
+                <div class="language-selector">
+                    <select aria-label="Seleccionar idioma">
+                        <option value="esp" selected>ESP</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="videos/hero_biotech.mp4" type="video/mp4">
+            Tu navegador no soporta el elemento de video.
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <h1 class="hero-title">SULPHOMAX™</h1>
+            <p class="hero-subtitle">Bioracional Integral: Escudo y Nutrición Premium</p>
+            <div class="hero-product">
+                <!-- Imagen del producto irá aquí -->
+                <img src="product_hero.png" alt="Bidón Sulphomax 20L" class="product-image responsive-img">
+                <div class="product-shadow"></div>
+            </div>
+            <div class="hero-particles"></div>
+            <div class="hero-cta">
+                <a href="#" class="cta-primary">COMPRAR AHORA</a>
+                <a href="#" class="cta-secondary">Más información</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Grid -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Beneficios Clave</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <img src="benefits_shield.png" alt="Fitoprotección Avanzada">
+                    </div>
+                    <h3 class="benefit-title">🛡️ Fitoprotección Avanzada</h3>
+                    <p class="benefit-text">Escudo protector de amplio espectro contra ácaros y más de 50 amenazas agrícolas.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <img src="benefits_energy.png" alt="Potenciador Fisiológico">
+                    </div>
+                    <h3 class="benefit-title">⚡ Potenciador Fisiológico</h3>
+                    <p class="benefit-text">Actúa como precursor de proteínas, estimulando el crecimiento y desarrollo óptimo de los cultivos.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <img src="benefits_nutrition.png" alt="Nutrición Directa">
+                    </div>
+                    <h3 class="benefit-title">🌱 Nutrición Directa</h3>
+                    <p class="benefit-text">Proporcionan nutrientes esenciales que mejoran la absorción y utilización por las plantas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ciencia Section -->
+    <section class="science">
+        <div class="container">
+            <h2 class="section-title">La Ciencia Detrás de Sulphomax</h2>
+            <div class="science-content">
+                <div class="science-visual">
+                    <img src="molecular_chain.png" alt="Estructura molecular de Sulphomax">
+                </div>
+                <div class="science-points">
+                    <div class="science-point">
+                        <h3>Polisulfuro de Potasio</h3>
+                        <p>Compuesto activo que proporciona acción biocida y nutricional simultánea.</p>
+                    </div>
+                    <div class="science-point">
+                        <h3>Modo de Acción Dual</h3>
+                        <p>Control de plagas mediante interferencia metabólica y estimulación de defensas naturales.</p>
+                    </div>
+                    <div class="science-point">
+                        <h3>Compatible con Agricultura Regenerativa</h3>
+                        <p>Formulado para minimizar impacto ambiental y promover salud del suelo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Especificaciones Técnicas -->
+    <section class="specifications">
+        <div class="container">
+            <h2 class="section-title">Especificaciones Técnicas</h2>
+            <div class="specs-content">
+                <div class="specs-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parámetro</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Presentación</td>
+                                <td>Bidón de 20 litros</td>
+                            </tr>
+                            <tr>
+                                <td>Composición</td>
+                                <td>Polisulfuro de Potasio (K₂Sₓ)</td>
+                            </tr>
+                            <tr>
+                                <td>Concentración</td>
+                                <td>20% p/p</td>
+                            </tr>
+                            <tr>
+                                <td>pH</td>
+                                <td>9.0 - 11.0</td>
+                            </tr>
+                            <tr>
+                                <td>Densidad</td>
+                                <td>1.40 - 1.50 g/ml</td>
+                            </tr>
+                            <tr>
+                                <td>Color</td>
+                                <td>Amarillo a ámbar</td>
+                            </tr>
+                            <tr>
+                                <td>Olores</td>
+                                <td>Característico a sulfuro</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="specs-image">
+                    <img src="product_hero.png" alt="Producto Sulphomax">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ficha Técnica Expandible -->
+    <section class="technical-sheet">
+        <div class="container">
+            <h2 class="section-title">Ficha Técnica Completa</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="true">
+                        <span class="accordion-title">Composición Detallada</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Polisulfuro de Potasio (K₂Sₓ) - 20% p/p</p>
+                        <p>Excipientes agrícolas de alta pureza - 80% p/p</p>
+                        <p>Estabilizantes y dispersantes - < 1% p/p</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false">
+                        <span class="accordion-title">Instrucciones de Uso</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>Dilución:</strong> 100-200 ml por 100 litros de agua según cultivo y presión de enfermedad.</p>
+                        <p><strong>Aplicación:</strong> Pulverización foliar completa, asegurando cobertura uniforme del dosel vegetativo.</p>
+                        <p><strong>Frecuencia:</strong> Aplicaciones preventivas cada 10-14 días o según monitoreo de campo.</p>
+                        <p><strong>Compatibilidad:</strong> Verificar mezcla previa con otros agroquímicos.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false">
+                        <span class="accordion-title">Seguridad y Manejo</span>
+                        <span class="accordion-icon">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p><strong>Equipo de Protección:</strong> Guantes nitrílicos, gafas de seguridad, ropa de trabajo de manga larga.</p>
+                        <p><strong>Primeros Auxilios:</strong> En caso de contacto con piel, lavar abundante con agua y jabón. En caso de contacto ocular, enjuagar con agua durante 15 minutos y buscar atención médica.</p>
+                        <p><strong>Almacenamiento:</strong> Mantener en lugar fresco, seco y bien ventilado, alejado de fuentes de calor y luz solar directa.</p>
+                        <p><strong>Periodo de Carencia:</strong> Consulte la etiqueta según cultivo y aplicación específica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA de Compra -->
+    <section class="purchase-cta">
+        <div class="container">
+            <h2>¿Listo para proteger y nutrir tus cultivos?</h2>
+            <p>Sulphomax™ te ofrece la combinación perfecta de fitoprotección avanzada y nutrición premium en una sola aplicación.</p>
+            <a href="#" class="cta-giant">COMPRAR AHORA</a>
+            <div class="cta-badges">
+                <span class="badge">Envío rápido</span>
+                <span class="badge">Soporte técnico</span>
+                <span class="badge">Garantía de calidad</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title">Contacto Técnico</h2>
+            <p class="contact-subtitle">Nuestro equipo de especialistas está disponible para asesorarte en la aplicación óptima de Sulphomax™ según tus necesidades específicas.</p>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Teléfono de contacto</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensaje o consulta</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="cta-primary">ENVIAR MENSAJE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <img src="logo_bioneural_mejorado.png" alt="Bio Neural Solutions">
+            </div>
+            <div class="footer-links">
+                <h3>Enlaces rápidos</h3>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Producto</a></li>
+                    <li><a href="#">Beneficios</a></li>
+                    <li><a href="#">Ciencia</a></li>
+                    <li><a href="#">Ficha Técnica</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-info">
+                <h3>Información de contacto</h3>
+                <p>Bio Neural Solutions</p>
+                <p>info@bioneural.com</p>
+                <p>+56 9 1234 5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bio Neural Solutions. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

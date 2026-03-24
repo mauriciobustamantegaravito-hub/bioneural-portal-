@@ -26,6 +26,7 @@
     <meta name="twitter:image" content="assets/og_image.png">
 
     <style>
+        .amber-bg { background: linear-gradient(135deg, #fef3c7 0%, #d97706 100%); }
         /* Specific Corporate overrides inside HTML for quick modifications */
         .catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; margin-top: 4rem; }
         .catalog-card {
@@ -186,7 +187,8 @@
                         </span>
                     </h1>
 
-                    <style>@keyframes blink { 50% { border-color: transparent; } }</style>
+                    <style>
+        .amber-bg { background: linear-gradient(135deg, #fef3c7 0%, #d97706 100%); }@keyframes blink { 50% { border-color: transparent; } }</style>
                     <script>
                         document.addEventListener('DOMContentLoaded', () => {
                             function setupTypewriter(triggerId, text1, text2) {

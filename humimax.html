@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="potamax">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HumiMax™ — Ácidos Húmicos y Fúlvicos: Regenerador de Suelos</title>
+    <meta name="description" content="HumiMax™ es un detergente agrícola potásico hiper-concentrado. Elimina plagas por asfixia y mejora el vigor foliar sin dejar residuos.">
+    <!-- Favicon y App Icons -->
+    <link rel="icon" type="image/webp" href="assets/favicon.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles-products.css">
+</head>
+<body>
+
+    <!-- Grain overlay (sutil, aplicado a toda la página) -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Canvas de partículas global (corre por toda la página) -->
+    <canvas id="globalCanvas" aria-hidden="true"></canvas>
+
+    <!-- ══════════════════════════════════
+         HEADER
+    ══════════════════════════════════ -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="./index.html" class="logo" aria-label="BioNeural Solutions – Inicio">
+                <img src="assets/logo_header.webp" alt="BioNeural Solutions Logo" class="logo-img">
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="#hero"      class="nav-link" data-section="hero">Inicio</a></li>
+                    <li class="nav-dropdown">
+                        <span class="nav-link dropdown-toggle" style="cursor: pointer;">Nuestros Productos ▾</span>
+                        <ul class="dropdown-menu">
+                            <li><a href="./index.html" class="dropdown-link">← Volver al Portal</a></li>
+                            <li><a href="./sulphomax.html" class="dropdown-link">Sulphomax™</a></li>
+                            <li><a href="./humimax.html" class="dropdown-link">HumiMax</a></li>
+                            <li><a href="./nutriquel.html" class="dropdown-link">Nutriquel-Max™</a></li>
+                            <li><a href="./entomax.html" class="dropdown-link">EntoMax™</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#product"   class="nav-link" data-section="product">Producto</a></li>
+                    <li><a href="#benefits"  class="nav-link" data-section="benefits">Beneficios</a></li>
+                    <li><a href="#science"   class="nav-link" data-section="science">Ciencia</a></li>
+                    <li><a href="#specs"     class="nav-link" data-section="specs">Ficha Técnica</a></li>
+                    <li><a href="#contact"   class="nav-link" data-section="contact">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="https://wa.me/573213657236?text=Hola%20BioNeural%20Solutions,%20quiero%20solicitar%20una%20cotización" target="_blank" rel="noopener noreferrer" class="btn-cta-header">Solicitar Cotización</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════
+         HERO — animación canvas propia
+    ══════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <!-- Canvas 3D animado en verde/dorado (reemplaza al Spline) -->
+        <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+        <!-- Degradados que fusionan el canvas con el fondo verde -->
+        <div class="hero-vignette"     aria-hidden="true"></div>
+        <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+        <!-- Contenido hero -->
+        <div class="hero-content container">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Bio Neural Solutions · Bioracional Avanzado
+            </div>
+
+            <h1 class="hero-title">
+                <span class="title-line">HUMIMAX</span><sup class="title-sup">™</sup>
+            </h1>
+
+            <p class="hero-subtitle">
+                La Revolución en Protección de Cultivos<br>
+                <em>con Nanotecnología de Titanio</em>
+            </p>
+
+            <p class="hero-description">
+                <strong>Jabón Potásico Agrícola de alta concentración.</strong> Actúa por contacto físico puro 
+                (asfixia) eliminando plagas sin generar resistencia, y funciona como fotoprotector.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#product"  class="btn-primary">Descubrir Producto</a>
+                <a href="https://wa.me/573213657236?text=Hola%20BioNeural%20Solutions,%20quiero%20hacer%20un%20pedido%20de%20HumiMax" target="_blank" rel="noopener noreferrer" class="btn-secondary">Hacer pedido</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-row">
+                        <span class="stat-number" data-target="50">0</span>
+                        <span class="stat-unit">+</span>
+                    </div>
+                    <span class="stat-label">Amenazas controladas</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-row">
+                        <span class="stat-number" data-target="20">0</span>
+                        <span class="stat-unit">%</span>
+                    </div>
+                    <span class="stat-label">Concentración activa</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-row">
+                        <span class="stat-number" data-target="2">0</span>
+                        <span class="stat-unit">×</span>
+                    </div>
+                    <span class="stat-label">Acción dual</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicador scroll -->
+        <a href="#product" class="scroll-indicator" aria-label="Continuar">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </a>
+    </section>
+
+    <!-- ══════════════════════════════════
+         PRODUCTO
+    ══════════════════════════════════ -->
+    <section class="product-intro" id="product">
+        <div class="container">
+            <div class="product-grid">
+                <div class="product-image-wrap reveal-left">
+                    <div class="product-glow"></div>
+                    <picture>
+                        <source srcset="assets/potamax_hero.webp" type="image/webp">
+                        <img src="assets/potamax_hero.webp" alt="Galón HumiMax en Tierra" class="product-img float-element" loading="lazy">
+                    </picture>
+                    <div class="product-label">
+                        <span>🧪</span> Ventaja Fotoprotectora UV + Asfixia
+                    </div>
+                </div>
+
+                <div class="product-info reveal-right">
+                    <span class="section-tag">EL PRODUCTO</span>
+                    <h2 class="section-title">Bloqueador UV.<br>Poder Limpiador.</h2>
+                    <p class="section-text">
+                        <strong>HumiMax™</strong> es un jabón agrícola potásico de alta concentración potenciado con TITANIO. 
+                        Actúa por contacto físico puro (asfixia), reblandeciendo el exoesqueleto y bloqueando los espiráculos de
+                        insectos de cutícula blanda (Mosca blanca, trips, pulgones). 
+                    </p>
+                    <p class="section-text">
+                        Su fórmula no ataca el sistema nervioso, por lo que <strong>nunca genera resistencia</strong>, y el agregado del Titanio
+                        estimula la biosíntesis de clorofila y actúa como <em>fotoprotector</em> supremo ante el estrés hídrico.
+                    </p>
+                    <ul class="product-features">
+                        <li class="feature-item"><span class="feature-icon">✦</span> Acción física total: Insecticidad cero resistencia.</li>
+                        <li class="feature-item"><span class="feature-icon">✦</span> Coadyuvante de Élite: rompe tensión superficial para esparcir mezcla.</li>
+                        <li class="feature-item"><span class="feature-icon">✦</span> Lava fumagina dejada por mosca blanca destapando estomas.</li>
+                        <li class="feature-item"><span class="feature-icon">✦</span> Envases de 1L, Galón y Caneca de 20L.</li>
+                    </ul>
+                    <a href="#specs" class="btn-outline">Ver Ficha Técnica</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         BENEFICIOS
+    ══════════════════════════════════ -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">BENEFICIOS CLAVE</span>
+                <h2 class="section-title">Regeneración total.<br>Resultados reales.</h2>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card reveal-up" style="--delay:0s">
+                    <div class="benefit-card-glow"></div>
+                    <div class="benefit-icon-wrap">
+                        <picture>
+                            <source srcset="assets/potamax_uv_shield.webp" type="image/webp">
+                            <img src="assets/potamax_uv_shield.webp" alt="Bioestimulante" class="benefit-icon" loading="lazy">
+                        </picture>
+                    </div>
+                    <h3 class="benefit-title">🛡️ Activación Biológica</h3>
+                    <p class="benefit-text">El Leonardita pura, reduciendo el estrés por radiación solar extrema mientras estimula la fotosíntesis en épocas de sequía.</p>
+                    <div class="benefit-tag">Resistencia Activa Estival</div>
+                </div>
+
+                <div class="benefit-card reveal-up" style="--delay:0.15s">
+                    <div class="benefit-card-glow"></div>
+                    <div class="benefit-icon-wrap">
+                        <picture>
+                            <source srcset="assets/potamax_asphyxia.webp" type="image/webp">
+                            <img src="assets/potamax_asphyxia.webp" alt="Asfixia" class="benefit-icon" loading="lazy">
+                        </picture>
+                    </div>
+                    <h3 class="benefit-title">⚡ Desbloqueo Nutricional</h3>
+                    <p class="benefit-text">Libera Fósforo, Hierro y otros microelementos fijados en el suelo por pH extremos, dejándolos disponibles para las raíces.</p>
+                    <div class="benefit-tag">Cero Inmunidad</div>
+                </div>
+
+                <div class="benefit-card reveal-up" style="--delay:0.3s">
+                    <div class="benefit-card-glow"></div>
+                    <div class="benefit-icon-wrap">
+                        <picture>
+                            <source srcset="assets/potamax_wash.webp" type="image/webp">
+                            <img src="assets/potamax_wash.webp" alt="Limpieza" class="benefit-icon" loading="lazy">
+                        </picture>
+                    </div>
+                    <h3 class="benefit-title">🌱 Estructura Física</h3>
+                    <p class="benefit-text">Agrupa las partículas de arcilla en suelos compactados, creando poros. Aumenta la aireación radicular y la retención de humedad.</p>
+                    <div class="benefit-tag">Respiración Activa</div>
+                </div>
+            </div>
+
+            <div class="benefit-highlight reveal-up">
+                <div class="highlight-item">
+                    <span class="highlight-value">2–5 L</span>
+                    <span class="highlight-label">por Hectárea (Edáfica)</span>
+                </div>
+                <div class="highlight-divider"></div>
+                <div class="highlight-item">
+                    <span class="highlight-value">1–2 L</span>
+                    <span class="highlight-label">por Hectárea (Riego)</span>
+                </div>
+                <div class="highlight-divider"></div>
+                <div class="highlight-item">
+                    <span class="highlight-value">ÓPTIMO</span>
+                    <span class="highlight-label">Cero resistencia residual</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         CIENCIA
+    ══════════════════════════════════ -->
+    <section class="science" id="science">
+        <div class="science-bg" aria-hidden="true"></div>
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">LA CIENCIA</span>
+                <h2 class="section-title">Biotecnología<br>de precisión.</h2>
+            </div>
+
+            <div class="science-layout">
+                <div class="science-visual-wrap reveal-left">
+                    <div class="molecular-ring molecular-ring-1" aria-hidden="true"></div>
+                    <div class="molecular-ring molecular-ring-2" aria-hidden="true"></div>
+                    <div class="molecular-ring molecular-ring-3" aria-hidden="true"></div>
+                    <picture>
+                        <source srcset="assets/potamax_bottle.webp" type="image/webp">
+                        <img src="assets/potamax_bottle.webp" alt="Bidón HumiMax Transparente" class="specs-product-img float-element" loading="lazy">
+                    </picture>
+                    <div class="molecule-formula" style="display:none;"></div>
+                </div>
+
+                <div class="science-points reveal-right">
+                    <div class="science-point">
+                        <div class="point-number">01</div>
+                        <div class="point-content">
+                            <h3>Ácidos Grasos Saponificados</h3>
+                            <p>Estructuras lipídicas que rompen la tensión superficial del agua y degradan la barrera lipofílica de los insectos blandos y huevecillos.</p>
+                        </div>
+                    </div>
+                    <div class="science-point">
+                        <div class="point-number">02</div>
+                        <div class="point-content">
+                            <h3>Nanotecnología de Titanio</h3>
+                            <p>Partículas sub-microscópicas de Ti que actúan como espejo reflectivo UV, estimulando cloroplastos para una fotosíntesis acelerada y recuperando tejido en estrés.</p>
+                        </div>
+                    </div>
+                    <div class="science-point">
+                        <div class="point-number">03</div>
+                        <div class="point-content">
+                            <h3>Acción Tensoactiva Pura</h3>
+                            <p>Funciona simultáneamente como insecticida y coadyuvante supremo. Al integrarlo con otros productos, asegura una adhesión foliar de grado premium.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         FICHA TÉCNICA
+    ══════════════════════════════════ -->
+    <section class="specs" id="specs">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">FICHA TÉCNICA</span>
+                <h2 class="section-title">Especificaciones<br>de precisión.</h2>
+            </div>
+
+            <div class="specs-layout">
+                <div class="specs-table-wrap reveal-left">
+                    <table class="specs-table">
+                        <thead><tr><th>Parámetro</th><th>Valor</th></tr></thead>
+                        <tbody>
+                            <tr><td>Nombre comercial</td><td>HumiMax™</td></tr>
+                            <tr><td>Presentación</td><td>1 L, Galón y Caneca de 20 L</td></tr>
+                            <tr><td>Composición</td><td>Sales potásicas de ácidos grasos (50%)</td></tr>
+                            <tr><td>Aditivo Especial</td><td>Titanio (2.5%)</td></tr>
+                            <tr><td>pH</td><td>9.0 – 10.0</td></tr>
+                            <tr><td>Densidad</td><td>0.98 g/ml</td></tr>
+                            <tr><td>Textura</td><td>Líquido viscoso y humectado</td></tr>
+                            <tr><td>Olor</td><td>Característico / Inodoro suave</td></tr>
+                            <tr><td>Solubilidad</td><td>Alta solubilidad en agua</td></tr>
+                            <tr><td>Clase toxicológica</td><td>U — Prácticamente no tóxico</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="accordion" id="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header" aria-expanded="false">
+                                <span>Composición Elemental</span><span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <p>Sales potásicas de ácidos grasos funcionales — <strong>50% p/p</strong></p>
+                                <p>Nanopartículas de Titanio fotoprotector — <strong>2.5% p/p</strong></p>
+                                <p>Formulantes tensoactivos estabilizados — <strong>47.5% p/p</strong></p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header" aria-expanded="false">
+                                <span>Instrucciones de Dosificación</span><span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <p><strong>Aplicación Edáfica:</strong> 2 a 5 Litros / Hectárea. Ideal aplicar sobre suelo húmedo para facilitar la penetración al perfil radicular.</p>
+                                <p><strong>Fertirriego (Sistemas de Riego):</strong> 1 al mes, 2 Litros / Hectárea. Inyectar en el último tercio del ciclo de riego para evitar lavado por lixiviación.</p>
+                                <p><strong>Metodología:</strong> Aplicación foliar directa asegurando cobertura de envés en hojas.</p>
+                                <p><strong>Recuperación de Suelos Salinos:</strong> 5 - 10 Litros / Hectárea. Realizar lavados pesados posteriores a la aplicación para lavar sales desplazadas.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header" aria-expanded="false">
+                                <span>Ventajas Operativas</span><span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-body">
+                                <p><strong>Compatibilidad:</strong> Se puede mezclar con insecticidas para romper caparazones y potenciar químicos.</p>
+                                <p><strong>Efecto Wash:</strong> Lava la melaza (Fumagina) dejada por la mosca y chinches.</p>
+                                <p><strong>Sin Resistencia:</strong> Acción por contacto físico puro, el insecto no puede desarrollar ninguna inmunidad.</p>
+                                <p><strong>Cero Carencia:</strong> Puede aplicarse e inmediatamente recolectar la cosecha.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specs-image-wrap reveal-right">
+                    <div class="specs-glow"></div>
+                    <picture>
+                        <source srcset="potamax_bottle.webp" type="image/webp">
+                        <img src="potamax_bottle.webp" alt="Bidón HumiMax Transparente" class="specs-product-img float-element" loading="lazy">
+                    </picture>
+                    <div class="specs-badge">
+                        <span>✓</span> Asfixia Física Pura
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         CTA BANNER
+    ══════════════════════════════════ -->
+    <section class="cta-banner">
+        <div class="cta-banner-bg" aria-hidden="true"></div>
+        <div class="container">
+            <div class="cta-banner-content reveal-up">
+                <h2 class="cta-banner-title">¿Listo para elevar <br>tu rendimiento con Titanio?</h2>
+                <p class="cta-banner-text">HumiMax™ — el mejorador biológico de suelos de vanguardia agronómica.</p>
+                <div class="cta-banner-actions">
+                    <a href="https://wa.me/573213657236?text=Hola%20BioNeural%20Solutions,%20estoy%20interesado%20en%20comprar%20HumiMax" target="_blank" rel="noopener noreferrer" class="btn-primary btn-xl">Comprar Ahora</a>
+                    <a href="https://wa.me/573213657236?text=Hola%20BioNeural%20Solutions,%20quisiera%20hablar%20con%20un%20especialista" target="_blank" rel="noopener noreferrer" class="btn-ghost">Hablar con un especialista →</a>
+                </div>
+                <div class="cta-trust-badges">
+                    <div class="trust-badge"><span>🚚</span><span>Envío rápido garantizado</span></div>
+                    <div class="trust-badge"><span>🔬</span><span>Soporte técnico agrónomo</span></div>
+                    <div class="trust-badge"><span>✅</span><span>Garantía de calidad</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         CONTACTO
+    ══════════════════════════════════ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <span class="section-tag">CONTACTO</span>
+                    <h2 class="section-title">Hablemos de<br>tus cultivos.</h2>
+                    <p class="section-text">Nuestro equipo de especialistas agrícolas está disponible para asesorarte en la aplicación óptima de HumiMax™.</p>
+                    <div class="contact-details">
+                        <div class="contact-detail"><span class="detail-icon">📧</span><span>info@bioneural.com</span></div>
+                        <div class="contact-detail"><span class="detail-icon">📞</span><span>+57 321 365 7236</span></div>
+                        <div class="contact-detail"><span class="detail-icon">🌿</span><span>Bio Neural Solutions</span></div>
+                    </div>
+                    <div class="contact-logo-wrap">
+                        <img src="logo_header.webp" alt="Bio Neural Solutions" class="contact-logo" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap reveal-right">
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
+                            <span class="form-error" id="nameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                            <span class="form-error" id="emailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+57 300 000 0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="crop">Cultivo principal</label>
+                            <input type="text" id="crop" name="crop" placeholder="Ej: Uva, Rosa, Papa...">
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label for="message">Mensaje o consulta</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Cuéntanos sobre tu proyecto..." required></textarea>
+                            <span class="form-error" id="messageError"></span>
+                        </div>
+                        <button type="submit" class="btn-primary btn-submit" id="submitBtn">
+                            <span class="btn-text">Enviar Mensaje</span>
+                            <span class="btn-loading" aria-hidden="true"></span>
+                        </button>
+                        <div class="form-success" id="formSuccess" aria-live="polite">
+                            ✅ ¡Mensaje enviado! Nos pondremos en contacto contigo pronto.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         FOOTER
+    ══════════════════════════════════ -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <img src="assets/logo_header.webp" alt="Bio Neural Solutions" class="footer-logo" loading="lazy">
+                <p class="footer-tagline">Biotecnología agrícola de precisión para el campo del siglo XXI.</p>
+            </div>
+            <div class="footer-nav">
+                <h4 class="footer-heading">Navegación</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#product">Producto</a></li>
+                    <li><a href="#benefits">Beneficios</a></li>
+                    <li><a href="#science">Ciencia</a></li>
+                    <li><a href="#specs">Ficha Técnica</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4 class="footer-heading">Contacto</h4>
+                <ul class="footer-links">
+                    <li>Bio Neural Solutions</li>
+                    <li><a href="mailto:info@bioneural.com">info@bioneural.com</a></li>
+                    <li><a href="tel:+573213657236">+57 321 365 7236</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p class="footer-copy">© 2026 Bio Neural Solutions. Todos los derechos reservados.</p>
+                <p class="footer-legal">HumiMax™ es una marca registrada de Bio Neural Solutions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="potamax.js" defer></script>
+</body>
+</html>
