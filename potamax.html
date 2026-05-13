@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="potamax">
 <head>
+    <!-- ══ OPEN GRAPH — Tarjeta de Preview Social ══ -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BioNeural Solutions S.A.S." />
+    <meta property="og:title" content="BioNeural Solutions — Biotecnología Agrícola Orgánica" />
+    <meta property="og:description" content="Somos expertos en biotecnología agrícola orgánica. Productos 100% naturales en caneca de 20L para regenerar suelos y proteger cultivos sin agroquímicos de síntesis." />
+    <meta property="og:image" content="https://bioneural-portal.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://bioneural-portal.vercel.app/" />
+    <meta property="og:locale" content="es_CO" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BioNeural Solutions — Biotecnología Agrícola Orgánica" />
+    <meta name="twitter:description" content="Productos orgánicos 100% naturales para la agricultura. Regeneramos suelos, protegemos cultivos. Colombia 🇨🇴" />
+    <meta name="twitter:image" content="https://bioneural-portal.vercel.app/og-image.png" />
+
+    <!-- SEO General -->
+    <meta name="description" content="BioNeural Solutions S.A.S. — Biotecnología agrícola orgánica colombiana. Productos naturales en caneca de 20L: Sulphomax, EntoMax, PotaMax, Nutriquel, HumiMax, AminoMax." />
+    <meta name="theme-color" content="#0D2818" />
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PotaMax™ — Jabón Potásico con Titanio: Control Biorracional</title>
@@ -32,7 +53,7 @@
 
             <nav class="nav" id="nav" aria-label="Navegación principal">
                 <ul class="nav-list">
-                    <li><a href="#hero"      class="nav-link" data-section="hero">Inicio</a></li>
+                    <li><a href="./index.html" class="nav-link">Inicio</a></li>
                     <li class="nav-dropdown">
                         <span class="nav-link dropdown-toggle" style="cursor: pointer;">Nuestros Productos ▾</span>
                         <ul class="dropdown-menu">
@@ -41,6 +62,7 @@
                             <li><a href="./potamax.html" class="dropdown-link">PotaMax</a></li>
                             <li><a href="./nutriquel.html" class="dropdown-link">Nutriquel-Max™</a></li>
                             <li><a href="./entomax.html" class="dropdown-link">EntoMax™</a></li>
+                            <li><a href="./humimax.html" class="dropdown-link">HumiMax™</a></li>
                         </ul>
                     </li>
                     <li><a href="#product"   class="nav-link" data-section="product">Producto</a></li>
@@ -84,10 +106,66 @@
                 <span class="title-line">POTAMAX</span><sup class="title-sup">™</sup>
             </h1>
 
-            <p class="hero-subtitle">
-                La Revolución en Protección de Cultivos<br>
-                <em>con Nanotecnología de Titanio</em>
+            <p class="hero-subtitle" id="product-type-trigger" style="min-height: 60px;">
+                <span class="type-line-1"></span><span class="cursor-1" style="border-right: 2px solid rgba(255,255,255,0.8); animation: blink 1s infinite;"></span><br>
+                <em><span class="type-line-2"></span><span class="cursor-2" style="border-right: 2px solid rgba(255,255,255,0.8); opacity: 0;"></span></em>
             </p>
+            <style>@keyframes blink { 50% { border-color: transparent; } }</style>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    function setupTypewriter(triggerId, text1, text2) {
+                        const trigger = document.getElementById(triggerId);
+                        if(!trigger) return;
+                        
+                        const line1 = trigger.querySelector('.type-line-1');
+                        const line2 = trigger.querySelector('.type-line-2');
+                        const cursor1 = trigger.querySelector('.cursor-1');
+                        const cursor2 = trigger.querySelector('.cursor-2');
+                        
+                        let i1 = 0, i2 = 0;
+                        
+                        const observer = new IntersectionObserver((entries) => {
+                            if(entries[0].isIntersecting) {
+                                observer.unobserve(entries[0].target);
+                                
+                                // Tipeo Línea 1
+                                const t1 = setInterval(() => {
+                                    line1.textContent += text1[i1];
+                                    i1++;
+                                    if(i1 === text1.length) {
+                                        clearInterval(t1);
+                                        cursor1.style.opacity = '0';
+                                        cursor1.style.animation = 'none';
+                                        cursor2.style.opacity = '1';
+                                        cursor2.style.animation = 'blink 1s infinite';
+                                        
+                                        // Tipeo Línea 2
+                                        setTimeout(() => {
+                                            const t2 = setInterval(() => {
+                                                line2.textContent += text2[i2];
+                                                i2++;
+                                                if(i2 === text2.length) {
+                                                    clearInterval(t2);
+                                                }
+                                            }, 40); // Velocidad línea 2
+                                        }, 200);
+                                    }
+                                }, 35); // Velocidad línea 1
+                            }
+                        }, { threshold: 0.5 });
+                        
+                        observer.observe(trigger);
+                    }
+                    
+                    setupTypewriter('section-type-trigger-1', "Bloqueador UV.", "Poder Limpiador.");
+                    setupTypewriter('section-type-trigger-2', "Protección total.", "Resultados reales.");
+                    setupTypewriter('section-type-trigger-3', "Biotecnología", "de precisión.");
+                    setupTypewriter('section-type-trigger-4', "Especificaciones", "de precisión.");
+                    setupTypewriter('section-type-trigger-5', "Hablemos de", "tus cultivos.");
+                    setupTypewriter('product-type-trigger', "La Revolución en Protección de Cultivos", "con Nanotecnología de Titanio");
+                });
+            </script>
+
 
             <p class="hero-description">
                 <strong>Jabón Potásico Agrícola de alta concentración.</strong> Actúa por contacto físico puro 
@@ -152,7 +230,10 @@
 
                 <div class="product-info reveal-right">
                     <span class="section-tag">EL PRODUCTO</span>
-                    <h2 class="section-title">Bloqueador UV.<br>Poder Limpiador.</h2>
+                    <h2 class="section-title" id="section-type-trigger-1" style="min-height: 80px;">
+                    <span class="type-line-1"></span><span class="cursor-1" style="border-right: 2px solid currentColor; animation: blink 1s infinite;"></span><br>
+                    <span class="type-line-2"></span><span class="cursor-2" style="border-right: 2px solid currentColor; opacity: 0;"></span>
+                </h2>
                     <p class="section-text">
                         <strong>PotaMax™</strong> es un jabón agrícola potásico de alta concentración potenciado con TITANIO. 
                         Actúa por contacto físico puro (asfixia), reblandeciendo el exoesqueleto y bloqueando los espiráculos de
@@ -166,7 +247,7 @@
                         <li class="feature-item"><span class="feature-icon">✦</span> Acción física total: Insecticidad cero resistencia.</li>
                         <li class="feature-item"><span class="feature-icon">✦</span> Coadyuvante de Élite: rompe tensión superficial para esparcir mezcla.</li>
                         <li class="feature-item"><span class="feature-icon">✦</span> Lava fumagina dejada por mosca blanca destapando estomas.</li>
-                        <li class="feature-item"><span class="feature-icon">✦</span> Envases de 1L, Galón y Caneca de 20L.</li>
+                        <li class="feature-item"><span class="feature-icon">✦</span> Presentación exclusiva en Caneca de 20 Litros.</li>
                     </ul>
                     <a href="#specs" class="btn-outline">Ver Ficha Técnica</a>
                 </div>
@@ -181,7 +262,10 @@
         <div class="container">
             <div class="section-header reveal-up">
                 <span class="section-tag">BENEFICIOS CLAVE</span>
-                <h2 class="section-title">Protección total.<br>Resultados reales.</h2>
+                <h2 class="section-title" id="section-type-trigger-2" style="min-height: 80px;">
+                    <span class="type-line-1"></span><span class="cursor-1" style="border-right: 2px solid currentColor; animation: blink 1s infinite;"></span><br>
+                    <span class="type-line-2"></span><span class="cursor-2" style="border-right: 2px solid currentColor; opacity: 0;"></span>
+                </h2>
             </div>
 
             <div class="benefits-grid">
@@ -252,7 +336,10 @@
         <div class="container">
             <div class="section-header reveal-up">
                 <span class="section-tag">LA CIENCIA</span>
-                <h2 class="section-title">Biotecnología<br>de precisión.</h2>
+                <h2 class="section-title" id="section-type-trigger-3" style="min-height: 80px;">
+                    <span class="type-line-1"></span><span class="cursor-1" style="border-right: 2px solid currentColor; animation: blink 1s infinite;"></span><br>
+                    <span class="type-line-2"></span><span class="cursor-2" style="border-right: 2px solid currentColor; opacity: 0;"></span>
+                </h2>
             </div>
 
             <div class="science-layout">
@@ -301,7 +388,10 @@
         <div class="container">
             <div class="section-header reveal-up">
                 <span class="section-tag">FICHA TÉCNICA</span>
-                <h2 class="section-title">Especificaciones<br>de precisión.</h2>
+                <h2 class="section-title" id="section-type-trigger-4" style="min-height: 80px;">
+                    <span class="type-line-1"></span><span class="cursor-1" style="border-right: 2px solid currentColor; animation: blink 1s infinite;"></span><br>
+                    <span class="type-line-2"></span><span class="cursor-2" style="border-right: 2px solid currentColor; opacity: 0;"></span>
+                </h2>
             </div>
 
             <div class="specs-layout">
@@ -310,7 +400,7 @@
                         <thead><tr><th>Parámetro</th><th>Valor</th></tr></thead>
                         <tbody>
                             <tr><td>Nombre comercial</td><td>PotaMax™</td></tr>
-                            <tr><td>Presentación</td><td>1 L, Galón y Caneca de 20 L</td></tr>
+                            <tr><td>Presentación</td><td>Caneca de 20 Litros</td></tr>
                             <tr><td>Composición</td><td>Sales potásicas de ácidos grasos (50%)</td></tr>
                             <tr><td>Aditivo Especial</td><td>Titanio (2.5%)</td></tr>
                             <tr><td>pH</td><td>9.0 – 10.0</td></tr>
@@ -361,8 +451,8 @@
                 <div class="specs-image-wrap reveal-right">
                     <div class="specs-glow"></div>
                     <picture>
-                        <source srcset="potamax_bottle.webp" type="image/webp">
-                        <img src="potamax_bottle.webp" alt="Bidón PotaMax Transparente" class="specs-product-img float-element" loading="lazy">
+                        <source srcset="assets/potamax_bottle.webp" type="image/webp">
+                        <img src="assets/potamax_bottle.webp" alt="Bidón PotaMax Transparente" class="specs-product-img float-element" loading="lazy">
                     </picture>
                     <div class="specs-badge">
                         <span>✓</span> Asfixia Física Pura
@@ -402,7 +492,10 @@
             <div class="contact-grid">
                 <div class="contact-info reveal-left">
                     <span class="section-tag">CONTACTO</span>
-                    <h2 class="section-title">Hablemos de<br>tus cultivos.</h2>
+                    <h2 class="section-title" id="section-type-trigger-5" style="min-height: 80px;">
+                    <span class="type-line-1"></span><span class="cursor-1" style="border-right: 2px solid currentColor; animation: blink 1s infinite;"></span><br>
+                    <span class="type-line-2"></span><span class="cursor-2" style="border-right: 2px solid currentColor; opacity: 0;"></span>
+                </h2>
                     <p class="section-text">Nuestro equipo de especialistas agrícolas está disponible para asesorarte en la aplicación óptima de PotaMax™.</p>
                     <div class="contact-details">
                         <div class="contact-detail"><span class="detail-icon">📧</span><span>info@bioneural.com</span></div>
@@ -410,7 +503,7 @@
                         <div class="contact-detail"><span class="detail-icon">🌿</span><span>Bio Neural Solutions</span></div>
                     </div>
                     <div class="contact-logo-wrap">
-                        <img src="logo_header.webp" alt="Bio Neural Solutions" class="contact-logo" loading="lazy">
+                        <img src="assets/logo_header.webp" alt="Bio Neural Solutions" class="contact-logo" loading="lazy">
                     </div>
                 </div>
 
@@ -464,7 +557,7 @@
             <div class="footer-nav">
                 <h4 class="footer-heading">Navegación</h4>
                 <ul class="footer-links">
-                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="./index.html" class="nav-link">Inicio</a></li>
                     <li><a href="#product">Producto</a></li>
                     <li><a href="#benefits">Beneficios</a></li>
                     <li><a href="#science">Ciencia</a></li>
@@ -490,5 +583,153 @@
     </footer>
 
     <script src="potamax.js" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ==========================================
+     BIONEURAL N8N WEBCHAT INTEGRATION (V11 TOTAL ECLIPSE)
+     ========================================== -->
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat@0.26.0/dist/style.css" rel="stylesheet" />
+<style>
+  /* Ocultar marca de agua externas */
+  #n8n-chat a[href*="n8n.io"], .chat-footer span { display: none !important; }
+</style>
+
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@0.26.0/dist/chat.bundle.es.js';
+
+    // Colores de identidad BioNeural
+    const theme = document.body.getAttribute('data-theme') || 'corp';
+    let accentColor = '#1CE16A'; // Verde por defecto
+    if(theme === 'sulphomax' || theme === 'humimax' || theme === 'nutriquel') accentColor = '#D4AF37'; // Oro
+    if(theme === 'entomax') accentColor = '#FF9800'; // Naranja
+
+	createChat({
+		webhookUrl: 'https://n8n.tusaguacates.com/webhook/bioneural-chat/chat',
+        mode: 'window',
+        chatInputKey: 'chatInput',
+        chatSessionKey: 'sessionId',
+        showWelcomeScreen: false,
+        initialMessages: [
+            '**¡Bienvenido a BioNeural Solutions!** 🌱',
+            'Soy **Eva**, tu guía experta. ¿Cómo puedo ayudarte?'
+        ],
+        i18n: {
+            en: {
+                title: 'BIONEURAL SOLUTIONS',
+                subtitle: 'Inteligencia Biológica Avanzada',
+                inputPlaceholder: 'Escribe tu consulta agrícola...',
+            }
+        }
+	});
+
+    // SHADOW PIERCING - TOTAL CONTROL
+    function injectAbsoluteDarkStyles() {
+        const root = document.querySelector('n8n-chat')?.shadowRoot;
+        if (!root) return;
+
+        // Si ya inyectamos el estilo, no lo repetimos para evitar flickering
+        if (root.querySelector('#bioneural-style')) return;
+
+        const style = document.createElement('style');
+        style.id = 'bioneural-style';
+        style.textContent = `
+            /* Body & Container */
+            .chat-window {
+                background-color: #030a05 !important;
+                border: 1px solid rgba(28,225,106,0.3) !important;
+                border-radius: 20px !important;
+                overflow: hidden !important;
+            }
+            .chat-window-body, .chat-messages, .chat-window-inner {
+                background-color: #030a05 !important;
+                scroll-behavior: smooth !important;
+            }
+
+            /* Bot Bubbles */
+            .chat-message.bot .chat-message-content {
+                background: rgba(255,255,255,0.08) !important;
+                color: #ffffff !important;
+                border: 1px solid rgba(255,255,255,0.1) !important;
+                border-radius: 14px 14px 14px 4px !important;
+                line-height: 1.6 !important;
+                font-family: 'Montserrat', sans-serif !important;
+            }
+
+            /* User Bubbles */
+            .chat-message.user .chat-message-content {
+                background-color: ${accentColor} !important;
+                color: #030a05 !important;
+                font-weight: 600 !important;
+                border-radius: 14px 14px 4px 14px !important;
+            }
+
+            /* Header */
+            .chat-header {
+                background: linear-gradient(135deg, #0d2818, #030a05) !important;
+                border-bottom: 2px solid rgba(28,225,106,0.2) !important;
+            }
+
+            /* Input Area */
+            .chat-input {
+                background-color: #0d2818 !important;
+                border-top: 1px solid rgba(255,255,255,0.1) !important;
+            }
+            .chat-input textarea {
+                background: #030a05 !important;
+                color: #ffffff !important;
+                border: 1px solid rgba(28,225,106,0.5) !important;
+                border-radius: 8px !important;
+            }
+            .chat-input textarea::placeholder {
+                color: rgba(255,255,255,0.4) !important;
+            }
+            
+            /* Hide n8n footer completely */
+            .chat-footer {
+                display: none !important;
+                opacity: 0 !important;
+            }
+
+            /* Scrollbar styling */
+            ::-webkit-scrollbar { width: 6px; }
+            ::-webkit-scrollbar-track { background: transparent; }
+            ::-webkit-scrollbar-thumb { background: rgba(28,225,106,0.2); border-radius: 10px; }
+        `;
+        root.appendChild(style);
+    }
+
+    // Listener para re-aplicar en caso de que el widget se reinicie
+    setInterval(injectAbsoluteDarkStyles, 500);
+
+    // Color del botón externo (no está en el Shadow Root)
+    setInterval(() => {
+        const toggle = document.querySelector('.chat-window-toggle');
+        if(toggle) {
+            toggle.style.setProperty('background-color', accentColor, 'important');
+            const svg = toggle.querySelector('path');
+            if(svg) svg.style.setProperty('fill', '#030a05', 'important');
+        }
+    }, 500);
+</script>
 </body>
+
+
+
+
+
+
+
+
+
+
+
 </html>

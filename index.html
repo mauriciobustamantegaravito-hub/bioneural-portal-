@@ -13,9 +13,9 @@
     <link rel="stylesheet" href="styles.css">
     
     <!-- Redes Sociales (Open Graph) -->
-    <meta property="og:title" content="BioNeural Plus — Biotecnología Premium">
-    <meta property="og:description" content="Pioneros en bioinsumos de vanguardia: Sulphomax, PotaMax, Nutriquel y EntoMax. Elevando el potencial de tus cultivos con IA y biotecnología.">
-    <meta property="og:image" content="assets/og_image.png">
+    <meta property="og:title" content="BioNeural Solutions — Biotecnología Agrícola Orgánica">
+    <meta property="og:description" content="Somos expertos en biotecnología agrícola orgánica colombiana. Productos 100%% naturales en caneca de 20L para regenerar suelos y proteger cultivos.">
+    <meta property="og:image" content="https://bioneural-portal.vercel.app/og-image.png">
     <meta property="og:url" content="https://sulphomax.vercel.app">
     <meta property="og:type" content="website">
 
@@ -104,6 +104,7 @@
             .testim-card { width: 300px; padding: 1.5rem; }
         }
     </style>
+    <meta name="theme-color" content="#0D2818" />
 </head>
 <body>
 
@@ -130,7 +131,8 @@
                              <li><a href="./sulphomax.html" class="dropdown-link">Sulphomax™</a></li>
                              <li><a href="./potamax.html" class="dropdown-link">PotaMax</a></li>
                              <li><a href="./nutriquel.html" class="dropdown-link">Nutriquel-Max™</a></li>
-                             <li><a href="./entomax.html" class="dropdown-link">EntoMax™</a></li>
+                            <li><a href="./entomax.html" class="dropdown-link">EntoMax™</a></li>
+                            <li><a href="./humimax.html" class="dropdown-link">HumiMax™</a></li>
                         </ul>
                     </li>
                     <li><a href="#nosotros" class="nav-link" data-section="nosotros">Nosotros</a></li>
@@ -387,6 +389,18 @@
                             <span class="catalog-btn">Explorar Tecnología <span class="arrow">&rarr;</span></span>
                         </div>
                     </a>
+
+                    <!-- HumiMax -->
+                    <a href="./humimax.html" class="catalog-card reveal-up visible" style="transition-delay: 0.60s;">
+                        <div class="catalog-img-wrap prod-humi">
+                            <img src="humimax_bidon_20l.png" alt="HumiMax" class="catalog-img">
+                        </div>
+                        <div class="catalog-info">
+                            <h3 class="catalog-title">Humi<span class="highlight" style="color: #d97706;">Max</span></h3>
+                            <p class="catalog-desc">Regeneración edáfica pura. Despierta tu suelo, mejora su estructura física y desbloquea los nutrientes esenciales atrapados en la tierra.</p>
+                            <span class="catalog-btn">Explorar Tecnología <span class="arrow">&rarr;</span></span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
@@ -496,6 +510,7 @@
                         <li><a href="./potamax.html">Potamax</a></li>
                         <li><a href="./nutriquel.html">Nutriquel-Max</a></li>
                         <li><a href="./entomax.html">Entomax</a></li>
+                        <li><a href="./humimax.html">HumiMax</a></li>
                     </ul>
                 </div>
 
@@ -562,5 +577,153 @@
             typewriterObs.observe(t);
         });
     </script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ==========================================
+     BIONEURAL N8N WEBCHAT INTEGRATION (V11 TOTAL ECLIPSE)
+     ========================================== -->
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat@0.26.0/dist/style.css" rel="stylesheet" />
+<style>
+  /* Ocultar marca de agua externas */
+  #n8n-chat a[href*="n8n.io"], .chat-footer span { display: none !important; }
+</style>
+
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat@0.26.0/dist/chat.bundle.es.js';
+
+    // Colores de identidad BioNeural
+    const theme = document.body.getAttribute('data-theme') || 'corp';
+    let accentColor = '#1CE16A'; // Verde por defecto
+    if(theme === 'sulphomax' || theme === 'humimax' || theme === 'nutriquel') accentColor = '#D4AF37'; // Oro
+    if(theme === 'entomax') accentColor = '#FF9800'; // Naranja
+
+	createChat({
+		webhookUrl: 'https://n8n.tusaguacates.com/webhook/bioneural-chat/chat',
+        mode: 'window',
+        chatInputKey: 'chatInput',
+        chatSessionKey: 'sessionId',
+        showWelcomeScreen: false,
+        initialMessages: [
+            '**¡Bienvenido a BioNeural Solutions!** 🌱',
+            'Soy **Eva**, tu guía experta. ¿Cómo puedo ayudarte?'
+        ],
+        i18n: {
+            en: {
+                title: 'BIONEURAL SOLUTIONS',
+                subtitle: 'Inteligencia Biológica Avanzada',
+                inputPlaceholder: 'Escribe tu consulta agrícola...',
+            }
+        }
+	});
+
+    // SHADOW PIERCING - TOTAL CONTROL
+    function injectAbsoluteDarkStyles() {
+        const root = document.querySelector('n8n-chat')?.shadowRoot;
+        if (!root) return;
+
+        // Si ya inyectamos el estilo, no lo repetimos para evitar flickering
+        if (root.querySelector('#bioneural-style')) return;
+
+        const style = document.createElement('style');
+        style.id = 'bioneural-style';
+        style.textContent = `
+            /* Body & Container */
+            .chat-window {
+                background-color: #030a05 !important;
+                border: 1px solid rgba(28,225,106,0.3) !important;
+                border-radius: 20px !important;
+                overflow: hidden !important;
+            }
+            .chat-window-body, .chat-messages, .chat-window-inner {
+                background-color: #030a05 !important;
+                scroll-behavior: smooth !important;
+            }
+
+            /* Bot Bubbles */
+            .chat-message.bot .chat-message-content {
+                background: rgba(255,255,255,0.08) !important;
+                color: #ffffff !important;
+                border: 1px solid rgba(255,255,255,0.1) !important;
+                border-radius: 14px 14px 14px 4px !important;
+                line-height: 1.6 !important;
+                font-family: 'Montserrat', sans-serif !important;
+            }
+
+            /* User Bubbles */
+            .chat-message.user .chat-message-content {
+                background-color: ${accentColor} !important;
+                color: #030a05 !important;
+                font-weight: 600 !important;
+                border-radius: 14px 14px 4px 14px !important;
+            }
+
+            /* Header */
+            .chat-header {
+                background: linear-gradient(135deg, #0d2818, #030a05) !important;
+                border-bottom: 2px solid rgba(28,225,106,0.2) !important;
+            }
+
+            /* Input Area */
+            .chat-input {
+                background-color: #0d2818 !important;
+                border-top: 1px solid rgba(255,255,255,0.1) !important;
+            }
+            .chat-input textarea {
+                background: #030a05 !important;
+                color: #ffffff !important;
+                border: 1px solid rgba(28,225,106,0.5) !important;
+                border-radius: 8px !important;
+            }
+            .chat-input textarea::placeholder {
+                color: rgba(255,255,255,0.4) !important;
+            }
+            
+            /* Hide n8n footer completely */
+            .chat-footer {
+                display: none !important;
+                opacity: 0 !important;
+            }
+
+            /* Scrollbar styling */
+            ::-webkit-scrollbar { width: 6px; }
+            ::-webkit-scrollbar-track { background: transparent; }
+            ::-webkit-scrollbar-thumb { background: rgba(28,225,106,0.2); border-radius: 10px; }
+        `;
+        root.appendChild(style);
+    }
+
+    // Listener para re-aplicar en caso de que el widget se reinicie
+    setInterval(injectAbsoluteDarkStyles, 500);
+
+    // Color del botón externo (no está en el Shadow Root)
+    setInterval(() => {
+        const toggle = document.querySelector('.chat-window-toggle');
+        if(toggle) {
+            toggle.style.setProperty('background-color', accentColor, 'important');
+            const svg = toggle.querySelector('path');
+            if(svg) svg.style.setProperty('fill', '#030a05', 'important');
+        }
+    }, 500);
+</script>
 </body>
+
+
+
+
+
+
+
+
+
+
+
 </html>
